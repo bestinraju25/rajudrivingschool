@@ -234,7 +234,7 @@ Training: ${course}
 Message: ${message}
 
 Please let me know the next steps.`;
-  window.open(`https://wa.me/918943764734?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer');
+  window.open(`https://wa.me/919207772801?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer');
 });
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 if(year)year.textContent=new Date().getFullYear();
