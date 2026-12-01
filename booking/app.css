@@ -1,0 +1,105 @@
+/* Raju Driving School — shared app shell for /booking/ (students) and /instructor/.
+   App-like: fixed top bar, fixed bottom tabs, each screen fits a phone. */
+:root{
+  --blue:#0757c9;--blue-d:#083b91;--blue-l:#e9f1fd;--yellow:#ffd21f;--red:#e5483d;--red-l:#fdecea;
+  --ink:#10233d;--muted:#66768c;--paper:#f3f6fa;--card:#fff;--line:#e3e9f1;
+  --green:#12895a;--green-l:#e4f5ec;--amber:#a86a12;--amber-l:#fdf2dc;
+  --top:56px;--tabs:64px;--r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;overscroll-behavior-y:none}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,.app-tabs,.app-top,.day,.ins,.slot,.pill,.label{-webkit-user-select:none;user-select:none}
+:root{--safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom);--wide:max(14px,calc((100% - 640px) / 2))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.02em;margin:0}
+
+/* ---------- shell ---------- */
+.app{min-height:100vh;min-height:100dvh;position:relative;background:var(--paper)}
+.app-top{position:fixed;top:0;left:0;right:0;height:calc(var(--top) + var(--safe-top));padding:var(--safe-top) var(--wide) 0;z-index:30;display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;box-shadow:0 2px 12px rgba(7,87,201,.25)}
+.app-top img{height:34px;display:block;background:#fff;border-radius:9px;padding:2px 4px}
+.app-top .who{flex:1;min-width:0;line-height:1.15}
+.app-top .who small{display:block;font-size:.66rem;font-weight:700;color:#cfe0fb;letter-spacing:.08em;text-transform:uppercase}
+.app-top .who strong{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{border:0;background:rgba(255,255,255,.14);color:#fff;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.05rem;text-decoration:none;flex:0 0 auto}
+.icon-btn:hover{background:rgba(255,255,255,.24)}
+.install-btn{border:0;background:var(--yellow);color:var(--ink);border-radius:20px;padding:7px 12px;font-size:.75rem;font-weight:800;flex:0 0 auto}
+.app-main{padding:calc(var(--top) + var(--safe-top) + 14px) var(--wide) calc(var(--tabs) + 18px + var(--safe-bottom))}
+.app-main.no-tabs{padding-bottom:24px}
+.screen{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+
+.app-tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:calc(var(--tabs) + var(--safe-bottom));padding:0 var(--wide) var(--safe-bottom);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.app-tabs button{border:0;background:none;display:grid;place-items:center;align-content:center;gap:2px;font-size:.7rem;font-weight:700;color:var(--muted);position:relative}
+.app-tabs button i{font-style:normal;font-size:1.25rem;line-height:1}
+.app-tabs button.active{color:var(--blue)}
+.app-tabs button.active:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--blue)}
+.badge{position:absolute;top:8px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:.62rem;font-weight:800;display:grid;place-items:center}
+
+/* ---------- building blocks ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 2px 8px}
+.label button{border:0;background:none;color:var(--blue);font-weight:800;font-size:.72rem;letter-spacing:.04em;text-transform:none;padding:0}
+.muted{color:var(--muted)}
+.empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:.88rem;background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+.row-scroll{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -14px;padding:2px 14px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.row-scroll::-webkit-scrollbar{display:none}
+
+.seg{display:inline-flex;background:var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:800;color:var(--muted)}
+.seg button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+.btn{border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:.95rem;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.yellow{background:var(--yellow);color:var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.danger{background:var(--red-l);color:var(--red)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+
+.pill{display:inline-block;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:20px;letter-spacing:.02em}
+.pill.green{background:var(--green-l);color:var(--green)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}
+.pill.red{background:var(--red-l);color:var(--red)}
+.pill.blue{background:var(--blue-l);color:var(--blue)}
+.pill.grey{background:var(--line);color:var(--muted)}
+
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;font:800 .95rem Manrope,sans-serif;color:#fff;background:var(--blue);object-fit:cover}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabs) + 14px + var(--safe-bottom));z-index:60;width:calc(100% - 28px);max-width:612px;padding:13px 15px;border-radius:14px;font-size:.88rem;font-weight:700;background:var(--ink);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.2);animation:fade .2s}
+.toast.success{background:var(--green)}
+.toast.error{background:#b3261e}
+
+/* progress bar */
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar i+i{background:#9dbdf0}
+
+/* bottom sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(9,22,40,.5);animation:fade .15s}
+.sheet-box{position:relative;width:100%;max-width:640px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+.sheet-box:before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+.sheet-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.sheet-head h2{font-size:1.15rem}
+.sheet-head p{margin:3px 0 0;font-size:.82rem;color:var(--muted)}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px 16px;background:linear-gradient(160deg,var(--blue) 0%,var(--blue-d) 60%)}
+.login-card{width:100%;max-width:380px;background:#fff;border-radius:22px;padding:24px 20px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.login-card img{height:46px;display:block;margin:0 auto 10px}
+.login-card h1{text-align:center;font-size:1.35rem}
+.login-card p.sub{text-align:center;color:var(--muted);font-size:.86rem;margin:4px 0 18px}
+.field{display:grid;gap:5px;margin-bottom:12px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:.98rem;font-weight:500;color:var(--ink);background:#fff;outline:0}
+.field input:focus,.field textarea:focus{border-color:var(--blue)}
+.link-btn{border:0;background:none;color:var(--blue);font-weight:700;font-size:.85rem;padding:8px;display:block;margin:6px auto 0}
+.msg{font-size:.85rem;font-weight:600;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.msg.error{background:var(--red-l);color:#a12a20}
+.msg.success{background:var(--green-l);color:var(--green)}
+
+html.standalone .app-top{box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

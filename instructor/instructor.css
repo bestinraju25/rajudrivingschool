@@ -1,0 +1,45 @@
+/* /instructor/ — uses ../booking/app.css */
+.toast{bottom:calc(16px + var(--safe-bottom))}
+
+.iday{flex:0 0 58px;scroll-snap-align:start;display:grid;justify-items:center;gap:1px;padding:8px 0 7px;border-radius:14px;border:2px solid var(--line);background:#fff;position:relative}
+.iday small{font-size:.62rem;font-weight:800;color:var(--muted);text-transform:uppercase}
+.iday strong{font:800 1.2rem Manrope,sans-serif;line-height:1.1}
+.iday em{font-style:normal;font-size:.64rem;font-weight:800;color:var(--muted)}
+.iday .dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.iday[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.iday[aria-selected="true"] small,.iday[aria-selected="true"] em{color:#d8e6fb}
+
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.summary div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.summary small{display:block;font-size:.64rem;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.summary strong{font:800 1.35rem Manrope,sans-serif}
+
+.classes{display:grid;gap:8px}
+.cls{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:var(--r);padding:12px}
+.cls.present{border-left-color:var(--green)}
+.cls.absent{border-left-color:var(--red)}
+.cls.later{border-left-color:var(--line)}
+.cls .t{flex:0 0 54px;text-align:center;line-height:1.1}
+.cls .t strong{display:block;font:800 1.05rem Manrope,sans-serif}
+.cls .t small{font-size:.66rem;color:var(--muted);font-weight:700}
+.cls .grow{flex:1;min-width:0}
+.cls .grow strong{display:block;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cls .grow span{display:block;font-size:.76rem;color:var(--muted);margin-top:2px}
+.cls .go{font-size:1.2rem;color:var(--muted)}
+
+/* sheet */
+.call{width:44px;height:44px;border-radius:50%;background:var(--green-l);display:grid;place-items:center;font-size:1.2rem;text-decoration:none;flex:0 0 auto}
+.att{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.att input{position:absolute;opacity:0;pointer-events:none}
+.att span{display:block;text-align:center;padding:14px 8px;border-radius:14px;border:2px solid var(--line);font-weight:800;font-size:.95rem}
+.att input:checked+span{border-color:var(--blue);background:var(--blue-l)}
+.att input[value=absent]:checked+span{border-color:var(--red);background:var(--red-l)}
+.rate{display:grid;gap:4px}
+.rate-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0}
+.rate-row>span{font-size:.88rem;font-weight:700}
+.rate-row>span small{display:block;font-size:.66rem;color:var(--muted);font-weight:600}
+.dots{display:flex;gap:5px}
+.dots button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.85rem;color:var(--muted);padding:0}
+.dots button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.dots button.was{border-color:#9dbdf0}
+@media (max-width:360px){.dots button{width:30px;height:30px}}
