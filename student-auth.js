@@ -24,8 +24,11 @@
   }
   if (!window.supabase?.createClient) { show('The authentication service could not be loaded. Please refresh and try again.', 'error'); return; }
   const client = window.supabase.createClient(window.RAJU_SUPABASE_URL, window.RAJU_SUPABASE_ANON_KEY);
+  // Return to the page that sent the student here (same-site paths only), e.g. /student/?next=/booking/
+  const nextParam = new URLSearchParams(window.location.search).get('next') || '';
+  const afterLogin = /^\/(?!\/)[\w\-\/.]*$/.test(nextParam) ? nextParam : '../student-dashboard/';
 
-  client.auth.getSession().then(({ data }) => { if (data.session) window.location.href = '../student-dashboard/'; });
+  client.auth.getSession().then(({ data }) => { if (data.session) window.location.href = afterLogin; });
 
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -34,7 +37,7 @@
     const button = loginForm.querySelector('.auth-submit'); button.disabled = true; show('Signing you in…');
     const { error } = await client.auth.signInWithPassword({ email, password });
     if (error) { show(error.message, 'error'); button.disabled = false; return; }
-    window.location.href = '../student-dashboard/';
+    window.location.href = afterLogin;
   });
 
   signupForm.addEventListener('submit', async (e) => {
@@ -55,7 +58,7 @@
     const { data, error } = await client.auth.signUp({ email, password, options: { data: { full_name, phone, date_of_birth, blood_group, address, pincode, applying_for } } });
     if (error) { show(error.message, 'error'); button.disabled = false; return; }
     if (data.session) {
-      window.location.href = '../student-dashboard/';
+      window.location.href = afterLogin;
     } else {
       show('Account created. Please check your email to confirm your account, then log in.', 'success');
       signupForm.reset(); setTab('login');

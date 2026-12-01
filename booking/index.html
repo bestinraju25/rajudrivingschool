@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0757c9">
+<title>Book a Driving Class | Raju Driving School</title>
+<link rel="icon" type="image/png" href="../images/raju-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap">
+<link rel="stylesheet" href="./booking.css">
+</head>
+<body>
+<header class="bk-top">
+  <a class="bk-brand" href="../"><img src="../images/raju-logo.png" alt="Raju Driving School"></a>
+  <nav class="bk-topnav">
+    <a href="../student-dashboard/">Dashboard</a>
+    <button type="button" id="logoutBtn">Log out</button>
+  </nav>
+</header>
+
+<main class="bk-main" id="app" aria-busy="true">
+  <section class="bk-hello">
+    <div>
+      <span class="bk-kicker">BOOK A DRIVING CLASS</span>
+      <h1>Hi <span id="studentName">there</span> 👋</h1>
+      <p>Pick your instructor, choose a free slot, done.</p>
+    </div>
+    <div class="bk-next" id="nextClass" hidden></div>
+  </section>
+
+  <div id="toast" class="bk-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Course package / hours left -->
+  <section class="bk-card" id="courseCard" hidden>
+    <div class="bk-card-head"><h2>Your course</h2><span class="bk-muted" id="courseHint"></span></div>
+    <div id="courseList" class="bk-courses"></div>
+  </section>
+
+  <!-- Step 1 -->
+  <section class="bk-card">
+    <div class="bk-step"><b>1</b><div><h2>Choose your instructor</h2><p class="bk-muted">Free slots shown are for the next 7 days.</p></div></div>
+    <div id="instructorList" class="bk-instructors"><div class="bk-skeleton"></div><div class="bk-skeleton"></div><div class="bk-skeleton"></div></div>
+  </section>
+
+  <!-- Step 2 + 3 -->
+  <section class="bk-card" id="slotCard" hidden>
+    <div class="bk-step"><b>2</b><div><h2>Pick a day</h2><p class="bk-muted" id="dayHint">Grey days: instructor not working.</p></div></div>
+    <div class="bk-days-wrap">
+      <button type="button" class="bk-scroll" data-dir="-1" aria-label="Earlier days">‹</button>
+      <div id="dayStrip" class="bk-days" role="listbox" aria-label="Choose a day"></div>
+      <button type="button" class="bk-scroll" data-dir="1" aria-label="Later days">›</button>
+    </div>
+
+    <div class="bk-step bk-step-gap"><b>3</b><div><h2>Pick a time</h2><p class="bk-muted" id="slotHint">—</p></div></div>
+    <div class="bk-duration" role="radiogroup" aria-label="Class length">
+      <button type="button" class="active" data-dur="60" role="radio" aria-checked="true">1 hour</button>
+      <button type="button" data-dur="120" role="radio" aria-checked="false">2 hours</button>
+    </div>
+    <div id="slotGrid" class="bk-slots"></div>
+    <div class="bk-legend">
+      <span><i class="lg available"></i>Free</span><span><i class="lg booked"></i>Booked</span><span><i class="lg mine"></i>Yours</span><span><i class="lg off"></i>Not available</span>
+    </div>
+  </section>
+
+  <!-- My classes -->
+  <section class="bk-card" id="myClasses">
+    <div class="bk-card-head"><h2>My classes</h2><button type="button" class="bk-link" id="refreshBtn">Refresh</button></div>
+    <div class="bk-tabs" role="tablist">
+      <button type="button" class="active" data-tab="upcoming" role="tab">Upcoming</button>
+      <button type="button" data-tab="past" role="tab">Past</button>
+    </div>
+    <div id="classList" class="bk-classes"></div>
+  </section>
+
+  <p class="bk-help">Need help? <a href="tel:+919207772801">Call</a> or <a href="https://wa.me/919207772801" rel="noopener">WhatsApp</a> +91 92077 72801</p>
+</main>
+
+<!-- Sticky confirm bar -->
+<div class="bk-confirm" id="confirmBar" hidden>
+  <div class="bk-confirm-text"><strong id="confirmTitle">—</strong><small id="confirmSub">—</small></div>
+  <button type="button" id="confirmBtn" class="bk-primary">Confirm booking</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../student-config.js"></script>
+<script src="./booking.js"></script>
+</body>
+</html>

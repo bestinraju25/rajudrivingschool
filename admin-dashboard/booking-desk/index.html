@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../../images/raju-logo.png">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../admin-pro.css"><link rel="stylesheet" href="booking-desk.css">
+<title>Booking Desk | Raju Driving School</title>
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+<aside class="admin-sidebar"><div class="admin-brand"><img src="../../images/raju-logo.png" alt=""><div><strong>Raju Driving School</strong><small>Admin workspace</small></div></div><div class="admin-side-label">Workspace</div><a href="../"><span class="nav-icon">⌂</span>Dashboard</a><a href="../students/"><span class="nav-icon">👥</span>Students</a><a href="../student-register/"><span class="nav-icon">▤</span>Student Register</a><a href="../bookings/"><span class="nav-icon">📅</span>Bookings</a><a href="./"><span class="nav-icon">🗓</span>Booking Desk</a><a href="../instructors/"><span class="nav-icon">🚗</span>Instructors</a><a href="../finance/"><span class="nav-icon">₹</span>Finance</a><div class="admin-side-bottom"><small style="display:block;opacity:.55;margin:0 10px 9px">SIGNED IN AS</small><div id="sideAdminName" style="font-weight:800;margin:0 10px 12px">Admin</div><button id="logoutBtn">Log out</button></div></aside>
+<main class="admin-main">
+<header class="admin-topbar"><div class="admin-topbar-left"><button class="admin-mobile-btn" id="adminNavToggle">☰</button><div><div class="crumb">Workspace / Booking Desk</div><h1>Booking desk</h1></div></div><div class="admin-user"><div class="admin-avatar">A</div><strong id="adminName">Admin</strong></div></header>
+<section class="admin-content">
+  <div id="adminMessage" class="notice" role="status" aria-live="polite"></div>
+
+  <nav class="bd-tabs" role="tablist">
+    <button type="button" class="active" data-tab="day">📋 Day plan</button>
+    <button type="button" data-tab="book">➕ Book for student</button>
+    <button type="button" data-tab="packages">📦 Packages</button>
+    <button type="button" data-tab="instructors">🚗 Instructor hours</button>
+    <button type="button" data-tab="rules">⚙ Booking rules</button>
+  </nav>
+
+  <!-- DAY PLAN -->
+  <section class="bd-panel" data-panel="day">
+    <div class="admin-card">
+      <div class="card-head bd-head">
+        <div><h2>Day plan</h2><p>Every instructor's classes for the day. Tap a class to mark attendance and rate skills.</p></div>
+        <div class="bd-daynav"><button type="button" class="admin-btn secondary" id="dayPrev">‹</button><input type="date" id="dayDate"><button type="button" class="admin-btn secondary" id="dayNext">›</button><button type="button" class="admin-btn secondary" id="dayToday">Today</button></div>
+      </div>
+      <div class="card-body"><div id="dayKpis" class="bd-kpis"></div><div id="dayGrid" class="bd-grid-wrap"></div></div>
+    </div>
+  </section>
+
+  <!-- BOOK FOR STUDENT -->
+  <section class="bd-panel" data-panel="book" hidden>
+    <div class="bd-two">
+      <div class="admin-card">
+        <div class="card-head"><div><h2>1 · Student & instructor</h2><p>Admin bookings are confirmed immediately.</p></div></div>
+        <div class="card-body admin-form">
+          <label>Student<input id="bkStudentSearch" list="studentOptions" placeholder="Type a name or phone…" autocomplete="off"><datalist id="studentOptions"></datalist></label>
+          <div id="bkStudentInfo" class="bd-studentinfo" hidden></div>
+          <label>Course package<select id="bkEnrollment"></select></label>
+          <label>Instructor<select id="bkInstructor"></select></label>
+          <div class="form-grid">
+            <label>Date<input type="date" id="bkDate"></label>
+            <label>Length<select id="bkDuration"><option value="60">1 hour</option><option value="120">2 hours</option></select></label>
+          </div>
+          <div class="form-grid">
+            <label>Repeat daily for<select id="bkRepeat"></select></label>
+            <label>Note (optional)<input id="bkNote" maxlength="200" placeholder="e.g. Morning batch"></label>
+          </div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="card-head"><div><h2>2 · Pick a time</h2><p id="bkSlotHint">Choose a student, instructor and date.</p></div></div>
+        <div class="card-body">
+          <div id="bkSlots" class="bd-slots"></div>
+          <div id="bkSummary" class="bd-summary" hidden></div>
+          <button type="button" class="admin-btn bd-full" id="bkSubmit" disabled>Book class</button>
+          <div id="bkResult" class="bd-result"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="bd-panel" data-panel="packages" hidden>
+    <div class="bd-two">
+      <div class="admin-card">
+        <div class="card-head"><div><h2>Course packages</h2><p>Hours included, validity and fee. Students book against their package hours.</p></div></div>
+        <div class="card-body"><div id="pkgList" class="table-wrap"></div></div>
+      </div>
+      <div class="admin-card">
+        <div class="card-head"><div><h2 id="pkgFormTitle">Add package</h2><p>Changing a package doesn't change students already enrolled.</p></div></div>
+        <form class="card-body admin-form" id="pkgForm">
+          <input type="hidden" name="id">
+          <label>Name<input name="name" required maxlength="80" placeholder="Car – Beginner"></label>
+          <div class="form-grid">
+            <label>Vehicle<select name="vehicle_type"><option value="car">Car</option><option value="two_wheeler">Two wheeler</option><option value="heavy">Heavy vehicle</option></select></label>
+            <label>Hours included<input name="total_hours" type="number" min="1" max="200" required value="20"></label>
+          </div>
+          <div class="form-grid">
+            <label>Valid for (days)<input name="validity_days" type="number" min="1" max="730" required value="60"></label>
+            <label>Fee (₹)<input name="fee" type="number" min="0" step="1" required value="0"></label>
+          </div>
+          <label>Description<input name="description" maxlength="200"></label>
+          <label class="bd-check"><input type="checkbox" name="active" checked> Available for enrolment</label>
+          <div class="bd-row"><button class="admin-btn" type="submit">Save package</button><button class="admin-btn secondary" type="button" id="pkgReset">Clear</button></div>
+        </form>
+        <div class="card-head bd-sep"><div><h2>Enrol a student</h2><p>The package fee is added to the student's course fee.</p></div></div>
+        <form class="card-body admin-form" id="enrollForm">
+          <label>Student<input id="enStudentSearch" list="studentOptions" placeholder="Type a name or phone…" autocomplete="off" required></label>
+          <label>Package<select id="enPackage" required></select></label>
+          <label>Starts on<input type="date" id="enStart" required></label>
+          <button class="admin-btn success" type="submit">Enrol student</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section class="bd-panel" data-panel="instructors" hidden>
+    <div class="admin-card">
+      <div class="card-head"><div><h2>Instructor profiles & working hours</h2><p>Students only see slots inside these hours. Use the Instructors page to block leave.</p></div></div>
+      <div class="card-body"><div id="insEditor" class="bd-ins-grid"></div></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="bd-panel" data-panel="rules" hidden>
+    <div class="admin-card bd-narrow">
+      <div class="card-head"><div><h2>Booking rules</h2><p>These apply to students booking online. Admin bookings skip the notice, advance and daily limits.</p></div></div>
+      <form class="card-body admin-form" id="rulesForm">
+        <div class="form-grid">
+          <label>Fee per hour without a package (₹)<input name="hourly_class_fee" type="number" min="0" step="1"></label>
+          <label>Book at least (hours ahead)<input name="min_notice_hours" type="number" min="0" max="168"></label>
+          <label>Book up to (days ahead)<input name="max_advance_days" type="number" min="1" max="60"></label>
+          <label>Cancel online until (hours before)<input name="cancel_cutoff_hours" type="number" min="0" max="168"></label>
+          <label>Max hours per student per day<input name="max_hours_per_day" type="number" min="1" max="8"></label>
+        </div>
+        <label class="bd-check"><input type="checkbox" name="student_auto_approve"> Confirm student bookings automatically (no admin approval)</label>
+        <button class="admin-btn" type="submit">Save rules</button>
+      </form>
+    </div>
+  </section>
+</section>
+</main>
+</div>
+
+<!-- Attendance modal -->
+<div class="bd-modal" id="attModal" hidden>
+  <div class="bd-modal-bg" data-close></div>
+  <form class="bd-modal-box admin-form" id="attForm">
+    <div class="bd-modal-head"><div><h2 id="attTitle">Class</h2><p id="attSub"></p></div><button type="button" class="bd-x" data-close aria-label="Close">×</button></div>
+    <div class="bd-att" role="radiogroup">
+      <label><input type="radio" name="attendance" value="present" checked><span>✅ Present</span></label>
+      <label><input type="radio" name="attendance" value="absent"><span>❌ Absent</span></label>
+    </div>
+    <div id="attSkills" class="bd-skills"></div>
+    <label>Instructor note<textarea name="note" maxlength="500" placeholder="What went well, what to practise next…"></textarea></label>
+    <div class="bd-row">
+      <button class="admin-btn success" type="submit">Save</button>
+      <button class="admin-btn danger" type="button" id="attCancelBooking">Cancel class</button>
+    </div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../../student-config.js"></script>
+<script src="../admin-core.js"></script>
+<script src="../shell.js"></script>
+<script src="booking-desk.js"></script>
+</body>
+</html>
