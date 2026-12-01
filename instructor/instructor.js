@@ -1,6 +1,6 @@
 /* Raju Driving School — /instructor/ app.
  * Instructor sees their classes per day, marks attendance and rates skills.
- * Needs booking-v2-upgrade.sql + booking-v3-instructor-login.sql in Supabase.
+ * Login: choose name + 4-digit code (booking-v4-instructor-pin-login.sql).
  */
 (function () {
   'use strict';
@@ -14,81 +14,65 @@
   const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
   const dlabel = (d, o) => new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', ...o }).format(new Date(d + 'T00:00:00Z'));
 
-  const S = { c: null, me: null, date: today(), from: addDays(today(), -3), week: [], rows: [], mark: null, signup: false };
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private mode */ } } };
+  const TOKEN = 'rds_ins_token', LAST = 'rds_ins_last';
+  const S = { c: null, token: store.get(TOKEN), me: null, date: today(), from: addDays(today(), -3), week: [], rows: [], mark: null };
 
   let tt;
   function toast(text, kind = '') { const t = $('toast'); t.textContent = text; t.className = 'toast ' + kind; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => (t.hidden = true), kind === 'error' ? 6000 : 3500); }
   const friendly = (e) => { const m = String(e?.message || e || 'Something went wrong.'); return e?.code === 'PGRST202' || /Could not find the function/i.test(m) ? 'Instructor app is being set up. Please ask the office.' : m; };
-  function view(id) { ['loginView', 'notLinked', 'appView'].forEach((v) => ($(v).hidden = v !== id)); }
+  function view(id) { ['loginView', 'appView'].forEach((v) => ($(v).hidden = v !== id)); }
+  // Any "log in again" answer means the session ended (new code set by office, or expired).
+  function expired(error) { if (/log in again/i.test(error?.message || '')) { S.token = null; store.set(TOKEN, null); showLogin(); loginMsg('Please log in again.', 'error'); return true; } return false; }
+  const rpc = (fn, args = {}) => S.c.rpc(fn, { p_token: S.token, ...args });
 
   // ---------- boot ----------
   async function init() {
     if (!window.supabase?.createClient) { toast('Could not load. Please refresh.', 'error'); return; }
-    S.c = S.c || window.supabase.createClient(window.RAJU_SUPABASE_URL, window.RAJU_SUPABASE_ANON_KEY);
-    const { data: { session } } = await S.c.auth.getSession();
-    if (!session) { showLogin(); return; }
-    const { data, error } = await S.c.rpc('instructor_me');
-    if (error) { showLogin(); loginMsg(friendly(error), 'error'); return; }
-    if (!data?.length) {
-      $('nlEmail').textContent = session.user.email; view('notLinked');
-      $('retryBtn').onclick = init;
-      $('nlLogout').onclick = async () => { await S.c.auth.signOut(); showLogin(); };
-      return;
-    }
+    S.c = S.c || window.supabase.createClient(window.RAJU_SUPABASE_URL, window.RAJU_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+    if (!S.token) { showLogin(); return; }
+    const { data, error } = await rpc('instructor_me');
+    if (error && !expired(error)) { showLogin(); loginMsg(friendly(error), 'error'); return; }
+    if (!data?.length) { S.token = null; store.set(TOKEN, null); showLogin(); return; }
     S.me = data[0];
     $('insName').textContent = S.me.name;
-    $('logoutBtn').onclick = async () => { if (confirm('Log out?')) { await S.c.auth.signOut(); showLogin(); } };
+    $('logoutBtn').onclick = async () => {
+      if (!confirm('Log out?')) return;
+      await rpc('instructor_logout'); S.token = null; store.set(TOKEN, null); showLogin();
+    };
     view('appView');
     await loadWeek(); await loadDay();
   }
 
-  // ---------- login / first-time password ----------
+  // ---------- login: name + 4-digit code ----------
   const loginMsg = (t, k = '') => { const m = $('loginMsg'); m.textContent = t; m.className = 'msg ' + k; m.hidden = !t; };
-  function setMode(signup) {
-    S.signup = signup;
-    $('loginTitle').textContent = signup ? 'Create your password' : 'Instructor login';
-    $('loginSub').textContent = signup ? 'Use the email the office saved for you' : 'See your classes and mark attendance';
-    $('confirmField').hidden = !signup;
-    $('loginForm').confirm.required = signup;
-    $('loginForm').password.autocomplete = signup ? 'new-password' : 'current-password';
-    $('loginBtn').textContent = signup ? 'Create password' : 'Log in';
-    $('modeBtn').textContent = signup ? 'Already have a password? Log in' : 'First time? Create your password';
-    $('forgotBtn').hidden = signup;
-    loginMsg('');
-  }
-  function showLogin() {
-    view('loginView'); setMode(false);
-    const f = $('loginForm');
-    $('modeBtn').onclick = () => setMode(!S.signup);
+  async function showLogin() {
+    view('loginView'); loginMsg('');
+    const f = $('loginForm'), who = $('who'), code = $('code');
+    code.value = '';
+    const { data, error } = await S.c.rpc('instructor_login_list');
+    if (error) { who.innerHTML = '<option value="">—</option>'; loginMsg(friendly(error), 'error'); return; }
+    who.innerHTML = '<option value="">Choose your name</option>' + (data || []).map((i) => `<option value="${i.id}">${esc(i.name)}</option>`).join('');
+    if ((data || []).some((i) => i.id === store.get(LAST))) { who.value = store.get(LAST); code.focus(); }
+    if (!data?.length) loginMsg('No instructor logins yet. Please ask the office.', 'error');
+    code.oninput = () => { code.value = code.value.replace(/\D/g, '').slice(0, 4); if (code.value.length === 4 && who.value) f.requestSubmit(); };
     f.onsubmit = async (e) => {
       e.preventDefault();
-      const email = f.email.value.trim(), password = f.password.value;
-      if (S.signup && password !== f.confirm.value) { loginMsg('Passwords do not match.', 'error'); return; }
+      if (!who.value) { loginMsg('Choose your name.', 'error'); return; }
+      if (!/^\d{4}$/.test(code.value)) { loginMsg('Enter your 4-digit code.', 'error'); return; }
       $('loginBtn').disabled = true; loginMsg('');
-      if (S.signup) {
-        const { data, error } = await S.c.auth.signUp({ email, password, options: { data: { role: 'instructor' }, emailRedirectTo: location.origin + '/instructor/' } });
-        $('loginBtn').disabled = false;
-        if (error) { loginMsg(error.message, 'error'); return; }
-        if (data.session) { init(); return; }
-        setMode(false); loginMsg('Done! Check your email and tap the confirm link, then log in here.', 'success');
-        return;
-      }
-      const { error } = await S.c.auth.signInWithPassword({ email, password });
+      const { data: res, error: err } = await S.c.rpc('instructor_login', { p_instructor_id: who.value, p_pin: code.value });
       $('loginBtn').disabled = false;
-      if (error) { loginMsg(/invalid login/i.test(error.message) ? 'Wrong email or password. First time? Tap "Create your password".' : /confirm/i.test(error.message) ? 'Please confirm your email first (check your inbox).' : error.message, 'error'); return; }
+      if (err || res?.error) { loginMsg(err ? friendly(err) : res.error, 'error'); code.value = ''; code.focus(); return; }
+      S.token = res.token; store.set(TOKEN, res.token); store.set(LAST, who.value);
       init();
-    };
-    $('forgotBtn').onclick = async () => {
-      const email = f.email.value.trim(); if (!email) { loginMsg('Type your email first, then tap Forgot password.', 'error'); return; }
-      const { error } = await S.c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/student/reset-password.html' });
-      loginMsg(error ? error.message : 'Check your email for a reset link. After setting a new password, come back here to log in.', error ? 'error' : 'success');
     };
   }
 
   // ---------- days ----------
   async function loadWeek() {
-    const { data, error } = await S.c.rpc('instructor_week', { p_from: S.from, p_days: 14 });
-    if (error) { toast(friendly(error), 'error'); return; }
+    const { data, error } = await rpc('instructor_week', { p_from: S.from, p_days: 14 });
+    if (error) { if (!expired(error)) toast(friendly(error), 'error'); return; }
     S.week = data || []; renderDays();
   }
   function renderDays() {
@@ -106,9 +90,9 @@
   async function loadDay() {
     $('classes').innerHTML = '<div class="empty">Loading…</div>';
     const ask = S.date;
-    const { data, error } = await S.c.rpc('instructor_day', { p_date: S.date });
+    const { data, error } = await rpc('instructor_day', { p_date: S.date });
     if (ask !== S.date) return;
-    if (error) { $('classes').innerHTML = `<div class="empty">${esc(friendly(error))}</div>`; return; }
+    if (error) { if (expired(error)) return; $('classes').innerHTML = `<div class="empty">${esc(friendly(error))}</div>`; return; }
     S.rows = data || []; renderDay();
   }
   function state(r) {
@@ -164,9 +148,9 @@
     e.preventDefault();
     const btn = $('mSave'); btn.disabled = true; btn.textContent = 'Saving…';
     const ratings = Object.fromEntries(Object.entries(S.mark.ratings).filter(([, v]) => v > 0));
-    const { error } = await S.c.rpc('booking_mark_attendance', { p_booking_id: S.mark.r.booking_id, p_attendance: form.att.value, p_ratings: Object.keys(ratings).length ? ratings : null, p_note: form.note.value || null });
+    const { error } = await rpc('instructor_mark_attendance', { p_booking_id: S.mark.r.booking_id, p_attendance: form.att.value, p_ratings: Object.keys(ratings).length ? ratings : null, p_note: form.note.value || null });
     btn.disabled = false; btn.textContent = 'Save';
-    if (error) { toast(friendly(error), 'error'); return; }
+    if (error) { if (expired(error)) { sheet.hidden = true; return; } toast(friendly(error), 'error'); return; }
     sheet.hidden = true; toast(form.att.value === 'present' ? '✅ Marked present' : 'Marked absent', 'success');
     await Promise.all([loadDay(), loadWeek()]);
   };

@@ -62,6 +62,7 @@
 /* instructors */
 .bt-ins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
 .bt-ins-head{display:flex;justify-content:space-between;align-items:center}
+.bt-login{font-size:.8rem;color:#63738a}
 .bt-chips{display:flex;flex-wrap:wrap;gap:4px;text-transform:none;letter-spacing:0}
 .bt-chips input{position:absolute;opacity:0;pointer-events:none}
 .bt-chips span{display:inline-block;border:1px solid #d6e1eb;border-radius:8px;padding:5px 8px;font-size:.75rem;font-weight:800;color:#7a889b;cursor:pointer}

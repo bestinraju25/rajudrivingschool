@@ -24,27 +24,14 @@
 <div id="loginView" class="login" hidden>
   <form class="login-card" id="loginForm">
     <img src="../images/raju-logo.png" alt="Raju Driving School">
-    <h1 id="loginTitle">Instructor login</h1>
-    <p class="sub" id="loginSub">See your classes and mark attendance</p>
+    <h1>Instructor login</h1>
+    <p class="sub">See your classes and mark attendance</p>
     <div id="loginMsg" class="msg" hidden></div>
-    <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
-    <label class="field">Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
-    <label class="field" id="confirmField" hidden>Confirm password<input name="confirm" type="password" autocomplete="new-password" minlength="8"></label>
+    <label class="field">Your name<select name="who" id="who" required><option value="">Loading…</option></select></label>
+    <label class="field">Your code<input name="code" id="code" class="code-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="••••" required></label>
     <button class="btn block" type="submit" id="loginBtn">Log in</button>
-    <button class="link-btn" type="button" id="modeBtn">First time? Create your password</button>
-    <button class="link-btn" type="button" id="forgotBtn">Forgot password?</button>
+    <p class="sub" style="margin:14px 0 0">Forgot your code? Ask the office.</p>
   </form>
-</div>
-
-<!-- NOT LINKED -->
-<div id="notLinked" class="login" hidden>
-  <div class="login-card">
-    <img src="../images/raju-logo.png" alt="">
-    <h1>Almost there</h1>
-    <p class="sub">You're signed in as <b id="nlEmail"></b>, but this email isn't linked to an instructor yet.<br><br>Ask the office to add it as your <b>login email</b> on the Instructors page, then tap Try again.</p>
-    <button class="btn block" type="button" id="retryBtn">Try again</button>
-    <button class="link-btn" type="button" id="nlLogout">Use a different account</button>
-  </div>
 </div>
 
 <!-- APP -->

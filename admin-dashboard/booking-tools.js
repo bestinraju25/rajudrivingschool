@@ -2,7 +2,7 @@
  * Bookings page:    Today (day plan + attendance), New booking, Packages, Rules
  * Instructors page: Hours & app login
  * Each panel is a <div data-tool="..."> and builds its own markup.
- * Needs booking-v2-upgrade.sql + booking-v3-instructor-login.sql.
+ * Needs booking-v2-upgrade.sql, booking-v3-instructor-login.sql and booking-v4-instructor-pin-login.sql.
  */
 (async function () {
   'use strict';
@@ -24,7 +24,7 @@
   const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
   const msg = document.getElementById('adminMessage');
   function show(t, k = '') { if (!msg) return; msg.textContent = t; msg.className = 'notice ' + k; if (t) msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-  const friendly = (e) => { const m = String(e?.message || e || 'Something went wrong.'); return e?.code === 'PGRST202' || /Could not find the function|column .* does not exist/i.test(m) ? 'Booking database upgrade missing — run booking-v2-upgrade.sql and booking-v3-instructor-login.sql in Supabase.' : m; };
+  const friendly = (e) => { const m = String(e?.message || e || 'Something went wrong.'); return e?.code === 'PGRST202' || /Could not find the function|column .* does not exist/i.test(m) ? 'Booking database upgrade missing — run the booking-v2/v3/v4 SQL files in Supabase.' : m; };
   const panel = (name) => document.querySelector(`[data-tool="${name}"]`);
 
   // ---------- page tabs (any .bt-tabs on the page) ----------
@@ -308,11 +308,25 @@
   // =====================================================================
   const inEl = panel('hours');
   if (inEl) {
+    let logins = new Map();
+    async function loadLogins() {
+      const { data, error } = await c.rpc('admin_instructor_logins');
+      if (error) show(friendly(error), 'error');
+      logins = new Map((data || []).map((l) => [l.instructor_id, l]));
+    }
+    function loginLine(i) {
+      const l = logins.get(i.id);
+      if (!l?.has_pin) return '<span class="pill red">No code yet</span>';
+      if (l.locked_until && new Date(l.locked_until) > new Date()) return '<span class="pill red">Locked (wrong codes)</span> — set a new code to unlock';
+      return `<span class="pill green">Code set</span> ${l.last_login_at ? '· last login ' + fmt(l.last_login_at, { day: 'numeric', month: 'short' }) : '· not logged in yet'}`;
+    }
     function draw() {
-      inEl.innerHTML = `<p class="bt-hint">Instructor app: <b>${location.origin}/instructor/</b> — save the instructor's email below, then they tap “First time? Create your password”.</p>
+      inEl.innerHTML = `<p class="bt-hint">Instructor app: <b>${location.origin}/instructor/</b> — instructors choose their name and type their 4-digit code. Codes are hidden once saved; type a new one to change it.</p>
       <div class="bt-ins-grid">${D.ins.map((i) => `<form class="bt-box bt-ins" data-id="${i.id}">
         <div class="bt-ins-head"><h3>${esc(i.name)}</h3><span class="pill ${i.active ? 'green' : 'red'}">${i.active ? 'Active' : 'Off'}</span></div>
-        <label class="bt-field">App login email<input name="email" type="email" value="${esc(i.login_email || '')}" placeholder="instructor@gmail.com"></label>
+        <div class="bt-login">${loginLine(i)}</div>
+        <div class="bt-two"><label class="bt-field">New login code<input name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="${logins.get(i.id)?.has_pin ? '••••  (keep)' : 'e.g. 1001'}" autocomplete="off"></label>
+        <label class="bt-field">Mobile (optional)<input name="phone" type="tel" value="${esc(logins.get(i.id)?.phone || '')}" placeholder="10 digits"></label></div>
         <div class="bt-field">Teaches<div class="bt-chips">${Object.entries(VEH).map(([k, v]) => `<label><input type="checkbox" name="vt" value="${k}" ${(i.vehicle_types || []).includes(k) ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></div>
         <div class="bt-field">Works<div class="bt-chips">${DOW.map((d, n) => `<label><input type="checkbox" name="wd" value="${n}" ${(i.work_days || []).includes(n) ? 'checked' : ''}><span>${d}</span></label>`).join('')}</div></div>
         <div class="bt-three"><label class="bt-field">From<select name="ws">${hours(hr(i.work_start ?? '08'))}</select></label><label class="bt-field">To<select name="we">${hours(hr(i.work_end ?? '19'))}</select></label>
@@ -323,14 +337,21 @@
         const vt = [...f.querySelectorAll('[name=vt]:checked')].map((x) => x.value), wd = [...f.querySelectorAll('[name=wd]:checked')].map((x) => Number(x.value));
         if (!vt.length) { show('Pick at least one vehicle.', 'error'); return; }
         if (Number(f.we.value) <= Number(f.ws.value)) { show('"To" must be after "From".', 'error'); return; }
+        const code = f.code.value.trim(), phone = f.phone.value.trim();
+        if (code && !/^\d{4}$/.test(code)) { show('Login code must be 4 digits.', 'error'); return; }
         const p2 = (n) => String(n).padStart(2, '0') + ':00';
-        const { error } = await c.from('instructors').update({ login_email: f.email.value.trim().toLowerCase() || null, vehicle_types: vt, work_days: wd, work_start: p2(f.ws.value), work_end: p2(f.we.value), gender: f.g.value || null }).eq('id', f.dataset.id);
-        if (error) { show(/instructors_login_email_key|duplicate/i.test(error.message) ? 'That email is already used by another instructor.' : friendly(error), 'error'); return; }
-        const { data } = await c.from('instructors').select('*').order('name'); D.ins = data || []; draw();
-        show('Saved.', 'success');
+        const { error } = await c.from('instructors').update({ vehicle_types: vt, work_days: wd, work_start: p2(f.ws.value), work_end: p2(f.we.value), gender: f.g.value || null }).eq('id', f.dataset.id);
+        if (error) { show(friendly(error), 'error'); return; }
+        if (code || phone !== (logins.get(f.dataset.id)?.phone || '')) {
+          const r = await c.rpc('admin_set_instructor_login', { p_instructor_id: f.dataset.id, p_phone: phone || null, p_pin: code || null });
+          if (r.error) { show(friendly(r.error), 'error'); return; }
+        }
+        const { data } = await c.from('instructors').select('*').order('name'); D.ins = data || [];
+        await loadLogins(); draw();
+        show(code ? `Saved. New code for ${iName(f.dataset.id)}: ${code}` : 'Saved.', 'success');
       }));
     }
     const hours = (sel) => Array.from({ length: 18 }, (_, k) => k + 5).map((h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}</option>`).join('');
-    draw();
+    await loadLogins(); draw();
   }
 })();
