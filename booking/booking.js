@@ -67,7 +67,7 @@
     bindApp();
     await Promise.all([loadCourses(), loadBookings(), loadPayments(), loadLearn()]);
     const want = (location.hash || '').slice(1);
-    tab(['home', 'book', 'classes', 'learn', 'me'].includes(want) ? want : 'home');
+    if (want === 'mock') { S.learnTab = 'mock'; tab('learn'); } else tab(['home', 'book', 'classes', 'learn', 'me'].includes(want) ? want : 'home');
     loadInstructors();
   }
 
@@ -80,7 +80,7 @@
   function bindApp() {
     if (bound) return; bound = true;
     document.querySelectorAll('.app-tabs button').forEach((b) => (b.onclick = () => tab(b.dataset.tab)));
-    document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => tab(b.dataset.go)));
+    document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => { if (b.dataset.go === 'mock') { S.learnTab = 'mock'; tab('learn'); } else tab(b.dataset.go); }));
     document.querySelectorAll('.seg button[data-dur]').forEach((b) => (b.onclick = () => setDur(Number(b.dataset.dur))));
     document.querySelectorAll('#learnSeg button').forEach((b) => (b.onclick = () => { S.learnTab = b.dataset.l; renderLearn(); }));
     $('confirmBtn').onclick = book;
@@ -390,6 +390,8 @@
     $('learnHead').innerHTML = `<div class="ring" style="--p:${pct}"><div><span><strong>${pct}%</strong><small>DONE</small></span></div></div><div><h3>Learning hub</h3><p>${done} of ${total} completed · ${LESSONS.length} lessons and ${VIDEOS.length} videos. Read, practise with your instructor, then mark complete.</p></div>`;
     document.querySelectorAll('#learnSeg button').forEach((b) => b.classList.toggle('active', b.dataset.l === S.learnTab));
     const list = $('learnList');
+    $('learnHead').hidden = S.learnTab === 'mock';
+    if (S.learnTab === 'mock') { window.RDSMock.renderStart(list, { client: S.c, uid: S.uid }); return; }
     if (S.learnTab === 'lessons') {
       list.innerHTML = LESSONS.map((l, i) => `<button type="button" class="lesson ${learnDone('lesson', l[0]) ? 'done' : ''}" data-i="${i}"><span class="n">${learnDone('lesson', l[0]) ? '✓' : i + 1}</span><span class="grow"><strong>${esc(l[1])}</strong><span>${esc(l[2])}</span></span><span class="go">›</span></button>`).join('');
       list.querySelectorAll('.lesson').forEach((b) => (b.onclick = () => openLesson(Number(b.dataset.i))));

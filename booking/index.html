@@ -14,10 +14,11 @@
 <title>Raju Driving School – Student</title>
 <link rel="icon" type="image/png" href="../images/raju-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Manrope:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Manrope:wght@700;800&family=Noto+Sans+Malayalam:wght@500;700&display=swap">
 <link rel="stylesheet" href="./app.css">
 <link rel="stylesheet" href="./booking.css">
 <link rel="stylesheet" href="./student.css">
+<link rel="stylesheet" href="./mocktest.css">
 </head>
 <body>
 
@@ -112,7 +113,7 @@
       <div id="lastNote"></div>
       <div class="quick">
         <button type="button" data-go="book"><i>＋</i>Book a class</button>
-        <button type="button" data-go="learn"><i>📖</i>Lessons</button>
+        <button type="button" data-go="mock"><i>✅</i>Mock test</button>
         <a href="../digital-student-register.html"><i>📝</i>My register</a>
         <a href="tel:+919207772801"><i>📞</i>Call office</a>
       </div>
@@ -159,7 +160,7 @@
     <!-- LEARN -->
     <section class="screen" data-screen="learn" hidden>
       <div class="card big-course" id="learnHead"></div>
-      <div class="seg wide" id="learnSeg"><button type="button" class="active" data-l="lessons">Lessons</button><button type="button" data-l="videos">Videos</button></div>
+      <div class="seg wide" id="learnSeg"><button type="button" class="active" data-l="lessons">Lessons</button><button type="button" data-l="videos">Videos</button><button type="button" data-l="mock">Mock test</button></div>
       <div id="learnList" class="list"></div>
     </section>
 
@@ -201,6 +202,7 @@
 <script src="./app-shell.js" data-sw="./sw.js"></script>
 <script src="./photo.js"></script>
 <script src="./learn-data.js"></script>
+<script src="./mocktest.js"></script>
 <script src="./booking.js"></script>
 </body>
 </html>
