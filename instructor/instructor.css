@@ -46,3 +46,4 @@
 .dots button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .dots button.was{border-color:#9dbdf0}
 @media (max-width:360px){.dots button{width:30px;height:30px}}
+.cls .sp{width:44px;height:58px;border-radius:10px;flex:0 0 auto;object-fit:cover;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;font:800 1rem Manrope,sans-serif}

@@ -109,7 +109,7 @@
       const tag = { present: '<span class="pill green">Present</span>', absent: '<span class="pill red">Absent</span>', tomark: '<span class="pill amber">Tap to mark</span>', later: `<span class="pill grey">${r.status === 'approved' ? 'Confirmed' : 'Waiting for office'}</span>` }[st];
       const course = r.package_name ? `${esc(r.package_name)} · ${r.hours_done}/${r.hours_total} h` : 'Pay per class';
       return `<button type="button" class="cls ${st}" data-i="${i}"><div class="t"><strong>${time(r.starts_at)}</strong><small>${r.duration_minutes / 60} hr</small></div>
-        <div class="grow"><strong>${esc(r.student_name || 'Student')}</strong><span>Class ${r.class_number} · ${course}</span><span style="margin-top:5px">${tag}</span></div><span class="go">›</span></button>`;
+        ${r.student_photo ? `<img class="sp" src="${esc(r.student_photo)}" alt="">` : `<span class="sp">${esc(String(r.student_name || '?').trim().charAt(0).toUpperCase())}</span>`}<div class="grow"><strong>${esc(r.student_name || 'Student')}</strong><span>Class ${r.class_number} · ${course}</span><span style="margin-top:5px">${tag}</span></div><span class="go">›</span></button>`;
     }).join('');
     $('classes').querySelectorAll('.cls').forEach((b) => (b.onclick = () => openSheet(S.rows[Number(b.dataset.i)])));
   }

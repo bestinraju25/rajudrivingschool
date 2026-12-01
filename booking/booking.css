@@ -45,7 +45,7 @@
 .confirm .btn{padding:12px 22px}
 
 /* lists */
-.list{display:grid;gap:8px}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .date{flex:0 0 46px;display:grid;justify-items:center;padding:5px 0;border-radius:12px;background:var(--blue-l);color:var(--blue);line-height:1.1}
 .date small{font-size:.58rem;font-weight:800;text-transform:uppercase}
