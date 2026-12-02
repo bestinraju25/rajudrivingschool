@@ -264,7 +264,12 @@
     const { data, error } = await S.c.rpc('booking_instructors', { p_vehicle_type: course()?.vehicle_type || null, p_days: 7 });
     if (error) { $('instructors').innerHTML = `<div class="empty" style="flex:1">${esc(friendly(error))}</div>`; return; }
     S.ins = data || [];
-    if (!S.ins.some((i) => i.id === S.insId)) { const last = store.get('rds_last_instructor'); S.insId = S.ins.some((i) => i.id === last) ? last : null; }
+    if (!S.ins.some((i) => i.id === S.insId)) {
+      // Pre-select: last instructor used, otherwise the one with the most free time this week.
+      const last = store.get('rds_last_instructor');
+      const best = S.ins.filter((i) => Number(i.free_slots) > 0).sort((a, b) => b.free_slots - a.free_slots)[0];
+      S.insId = S.ins.some((i) => i.id === last) ? last : best?.id || null;
+    }
     renderInstructors();
     if (S.insId) pickInstructor(S.insId);
   }
@@ -281,6 +286,7 @@
   function pickInstructor(id) {
     S.insId = id; store.set('rds_last_instructor', id);
     document.querySelectorAll('.ins').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    const on = document.querySelector('.ins[aria-pressed="true"]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 14;
     clearPick(); renderDays();
   }
   const instructor = () => S.ins.find((i) => i.id === S.insId);
@@ -289,13 +295,13 @@
     const n = Math.min(Math.max(Number(S.settings.max_advance_days || 30), 1), 60);
     const work = ins.work_days || [0, 1, 2, 3, 4, 5, 6];
     const list = Array.from({ length: n }, (_, i) => addDays(today(), i));
-    if (!list.includes(S.date) || !work.includes(dow(S.date))) S.date = list.find((d) => work.includes(dow(d))) || null;
+    if (!list.includes(S.date) || !work.includes(dow(S.date))) { S.date = list.find((d) => work.includes(dow(d))) || null; S.autoDay = true; }
     const mine = new Set(S.bookings.filter((b) => LIVE.includes(b.status)).map((b) => ymdOf(b.requested_start)));
     const t = (s) => { const h = Number(String(s).slice(0, 2)); return `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`; };
     $('workHint').textContent = `· ${ins.name}: ${t(ins.work_start)}–${t(ins.work_end)}`;
     $('days').innerHTML = list.map((d, i) => `<button type="button" class="day" data-d="${d}" aria-selected="${d === S.date}" ${work.includes(dow(d)) ? '' : 'disabled'}>
       <small>${i === 0 ? 'Today' : dlabel(d, { weekday: 'short' })}</small><strong>${dlabel(d, { day: 'numeric' })}</strong><i class="${mine.has(d) ? '' : 'none'}"></i></button>`).join('');
-    $('days').querySelectorAll('.day:not(:disabled)').forEach((b) => (b.onclick = () => { S.date = b.dataset.d; $('days').querySelectorAll('.day').forEach((x) => x.setAttribute('aria-selected', String(x === b))); clearPick(); loadSlots(); }));
+    $('days').querySelectorAll('.day:not(:disabled)').forEach((b) => (b.onclick = () => { S.date = b.dataset.d; S.autoDay = false; $('days').querySelectorAll('.day').forEach((x) => x.setAttribute('aria-selected', String(x === b))); clearPick(); loadSlots(); }));
     $('pickWhen').hidden = false;
     $('days').querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
     loadSlots();
@@ -308,7 +314,16 @@
     const { data, error } = await S.c.rpc('booking_day_slots', { p_instructor_id: S.insId, p_date: S.date });
     if (ask !== S.insId + S.date) return;
     if (error) { root.innerHTML = `<div class="empty">${esc(friendly(error))}</div>`; return; }
-    S.slots = data || []; renderSlots();
+    S.slots = data || [];
+    // If this day was picked automatically and has no free time left (e.g. late in the day), move to the next working day.
+    if (S.autoDay && !S.slots.some(startable) && (S.autoTries = (S.autoTries || 0) + 1) <= 14) {
+      const work = instructor()?.work_days || [0, 1, 2, 3, 4, 5, 6];
+      let d = addDays(S.date, 1); while (!work.includes(dow(d))) d = addDays(d, 1);
+      const btn = $('days').querySelector(`[data-d="${d}"]`);
+      if (btn) { S.date = d; $('days').querySelectorAll('.day').forEach((x) => x.setAttribute('aria-selected', String(x === btn))); btn.scrollIntoView({ inline: 'nearest', block: 'nearest' }); return loadSlots(); }
+    }
+    S.autoTries = 0;
+    renderSlots();
   }
   const iso = (s) => new Date(s.slot_start).toISOString();
   const freeAt = (ms) => S.slots.some((s) => new Date(s.slot_start).getTime() === ms && s.status === 'available');

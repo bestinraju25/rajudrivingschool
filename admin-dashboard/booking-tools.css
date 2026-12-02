@@ -87,3 +87,40 @@
 .bt-dots button.on{background:#0757c9;border-color:#0757c9;color:#fff}
 
 @media(max-width:900px){.bt-new{grid-template-columns:1fr}}
+
+/* ---- Today grid: tap to book / leave / move ---- */
+.bt-gh-btn{width:100%;border:0;background:none;font:inherit;font-weight:800;font-size:.82rem;cursor:pointer;color:#10233d;display:grid;gap:2px}
+.bt-gh-btn small{font-size:.64rem;font-weight:700;color:#12895a}
+.bt-gh-btn small.off{color:#c0392b}
+.bt-gh-btn:hover{color:#0757c9}
+.bt-free{width:100%;height:100%;min-height:40px;border:1.5px dashed transparent;border-radius:9px;background:none;color:transparent;font-size:1.1rem;font-weight:800;cursor:pointer}
+.bt-free:hover,.bt-free:focus-visible{border-color:#9dbdf0;background:#f3f8ff;color:#0757c9}
+@media (hover:none){.bt-free{color:#c5d5ea}}
+.bt-lv{width:100%;height:100%;border:0;background:none;color:#c0392b;font:inherit;font-size:.7rem;font-weight:800;cursor:pointer}
+.bt-move{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #eef2f7;padding-top:10px;font-size:.8rem;font-weight:700;color:#4d6075}
+.bt-move select{border:1px solid #d6e1eb;border-radius:10px;padding:8px;font:inherit}
+.bt-lvrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;padding:6px 0;border-bottom:1px solid #eef2f7}
+.bt-lvrow .admin-btn{padding:6px 10px;font-size:.75rem}
+
+/* ---- Students ---- */
+.bt-search{flex:1;min-width:200px;border:1px solid #d6e1eb;border-radius:11px;padding:10px 12px;font:inherit}
+.bt-chipset{display:flex;gap:6px;flex-wrap:wrap}
+.bt-chipset button{border:1px solid #d6e1eb;background:#fff;border-radius:20px;padding:7px 12px;font:inherit;font-size:.78rem;font-weight:800;color:#5b6d84;cursor:pointer}
+.bt-chipset button.on{background:#10233d;border-color:#10233d;color:#fff}
+.bt-stlist{display:grid;gap:8px}
+.bt-st{display:flex;align-items:center;gap:12px;border:1px solid #e9eef4;border-radius:14px;padding:10px 12px;background:#fff}
+.bt-st-ph{width:44px;height:58px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#e9f1fd;color:#0757c9;display:grid;place-items:center;font:800 1.1rem Manrope,sans-serif}
+.bt-st-main{flex:1;min-width:0}
+.bt-st-main b{display:block;font-size:.95rem}
+.bt-st-main small{display:block;color:#63738a;font-size:.78rem}
+.bt-st-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.bt-st-tags .pill{font-size:.7rem}
+.bt-st-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bt-st-act .admin-btn{padding:8px 12px;font-size:.8rem;text-decoration:none}
+@media(max-width:700px){.bt-st{flex-wrap:wrap}.bt-st-act{width:100%;justify-content:flex-start}}
+
+/* ---- Instructors ---- */
+.bt-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.bt-tm .admin-btn{padding:8px 11px;font-size:.78rem}
+.bt-lvlist{display:grid}
+.bt-section{margin:22px 2px 10px;font:800 1rem Manrope,sans-serif}
