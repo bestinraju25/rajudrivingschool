@@ -1,4 +1,4 @@
-/* Raju Driving School — student app (/booking/).
+/* Raju Driving School — student app (/students/).
  * Views: login · 3-step register (with photo ≤ 15 KB) · app with tabs
  * Home · Book · Classes · Learn · Me.
  * Needs booking-v2 … v5 SQL in Supabase.
@@ -143,7 +143,7 @@
       const btn = $('regNext'); btn.disabled = true; btn.textContent = 'Creating account…';
       const email = f.email.value.trim();
       const meta = { full_name: f.full_name.value.trim(), phone: f.phone.value.trim(), date_of_birth: f.date_of_birth.value, blood_group: f.blood_group.value, address: f.address.value.trim(), pincode: f.pincode.value.trim(), applying_for: f.applying_for.value };
-      const { data, error } = await S.c.auth.signUp({ email, password: f.password.value, options: { data: meta, emailRedirectTo: location.origin + '/booking/' } });
+      const { data, error } = await S.c.auth.signUp({ email, password: f.password.value, options: { data: meta, emailRedirectTo: location.origin + '/students/' } });
       btn.disabled = false; btn.textContent = 'Create account';
       if (error) { msg(/registered|already/i.test(error.message) ? 'This email already has an account. Please log in.' : error.message, 'error'); return; }
       store.set(PENDING_PHOTO, JSON.stringify({ email: email.toLowerCase(), data: R.photo }));

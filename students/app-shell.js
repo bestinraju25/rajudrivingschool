@@ -1,4 +1,4 @@
-/* Shared app behaviour for /booking/ and /instructor/:
+/* Shared app behaviour for /students/ and /instructors/:
    registers the service worker and shows an "Install app" button when the
    phone allows it (Android/desktop Chrome), or a hint on iPhone. */
 (function () {

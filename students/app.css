@@ -1,4 +1,4 @@
-/* Raju Driving School — shared app shell for /booking/ (students) and /instructor/.
+/* Raju Driving School — shared app shell for /students/ (students) and /instructors/.
    App-like: fixed top bar, fixed bottom tabs, each screen fits a phone. */
 :root{
   --blue:#0757c9;--blue-d:#083b91;--blue-l:#e9f1fd;--yellow:#ffd21f;--red:#e5483d;--red-l:#fdecea;

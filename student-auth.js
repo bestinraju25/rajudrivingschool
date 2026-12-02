@@ -24,7 +24,7 @@
   }
   if (!window.supabase?.createClient) { show('The authentication service could not be loaded. Please refresh and try again.', 'error'); return; }
   const client = window.supabase.createClient(window.RAJU_SUPABASE_URL, window.RAJU_SUPABASE_ANON_KEY);
-  // Return to the page that sent the student here (same-site paths only), e.g. /student/?next=/booking/
+  // Return to the page that sent the student here (same-site paths only), e.g. /student/?next=/students/
   const nextParam = new URLSearchParams(window.location.search).get('next') || '';
   const afterLogin = /^\/(?!\/)[\w\-\/.]*$/.test(nextParam) ? nextParam : '../student-dashboard/';
 

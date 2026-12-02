@@ -1,4 +1,4 @@
-/* Raju Driving School — /instructor/ app.
+/* Raju Driving School — /instructors/ app.
  * Instructor sees their classes per day, marks attendance and rates skills.
  * Login: choose name + 4-digit code (booking-v4-instructor-pin-login.sql).
  */

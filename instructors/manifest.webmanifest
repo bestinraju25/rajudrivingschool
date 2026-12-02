@@ -1,10 +1,10 @@
 {
-  "id": "/instructor/",
+  "id": "/instructors/",
   "name": "Raju Driving School – Instructor",
   "short_name": "Raju Instructor",
   "description": "See your classes, mark attendance and rate student skills.",
-  "start_url": "/instructor/",
-  "scope": "/instructor/",
+  "start_url": "/instructors/",
+  "scope": "/instructors/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f3f6fa",

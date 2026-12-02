@@ -8,15 +8,15 @@
   const statusClass=s=>String(s||'').replace(/_/g,'-');
   async function guard(){
     const {data:{session}}=await client.auth.getSession();
-    if(!session){const base=location.pathname.split('/admin-dashboard/')[0]||'';location.href=base+'/admin/';return null;}
+    if(!session){const base=location.pathname.includes('/admin-dashboard/')?location.pathname.split('/admin-dashboard/')[0]:'';location.href=base+'/admin/';return null;}
     const {data:admin,error}=await client.from('admin_users').select('id,full_name,email').eq('id',session.user.id).eq('active',true).maybeSingle();
-    if(error||!admin){await client.auth.signOut();const base=location.pathname.split('/admin-dashboard/')[0]||'';location.href=base+'/admin/';return null;}
+    if(error||!admin){await client.auth.signOut();const base=location.pathname.includes('/admin-dashboard/')?location.pathname.split('/admin-dashboard/')[0]:'';location.href=base+'/admin/';return null;}
     const displayName=admin.full_name||admin.email||'Admin'; const name=document.getElementById('adminName'); if(name) name.textContent=displayName; const side=document.getElementById('sideAdminName'); if(side) side.textContent=displayName;
     return {session,admin};
   }
   function bindShell(){
     const btn=document.getElementById('logoutBtn');
-    if(btn) btn.onclick=async()=>{await client.auth.signOut();location.href='../admin/';};
+    if(btn) btn.onclick=async()=>{await client.auth.signOut();location.href='/admin/';};
     const navToggle=document.getElementById('adminNavToggle'), sidebar=document.querySelector('.admin-sidebar');
     if(navToggle&&sidebar) navToggle.onclick=()=>sidebar.classList.toggle('open');
     document.querySelectorAll('.admin-sidebar a').forEach(a=>{if(a.pathname===location.pathname)a.classList.add('active');});

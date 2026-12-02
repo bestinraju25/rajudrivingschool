@@ -93,7 +93,7 @@
     dayEl.innerHTML = `
       <div class="bt-bar"><div class="bt-daynav"><button class="admin-btn secondary" data-d="-1">‹</button><input type="date" id="btDay"><button class="admin-btn secondary" data-d="1">›</button><button class="admin-btn secondary" data-d="0">Today</button></div><div class="bt-kpis" id="btKpis"></div></div>
       <div class="bt-grid-wrap" id="btGrid"></div>
-      <p class="bt-hint">Tap a class to mark attendance and rate skills. Instructors can also do this from their app at <b>/instructor/</b>.</p>`;
+      <p class="bt-hint">Tap a class to mark attendance and rate skills. Instructors can also do this from their app at <b>/instructors/</b>.</p>`;
     const dayIn = dayEl.querySelector('#btDay'); dayIn.value = day;
     dayIn.onchange = () => { day = dayIn.value || today(); load(); };
     dayEl.querySelectorAll('[data-d]').forEach((b) => (b.onclick = () => { const n = Number(b.dataset.d); day = n ? addDays(day, n) : today(); dayIn.value = day; load(); }));
@@ -400,7 +400,7 @@
       return `<span class="pill green">Code set</span> ${l.last_login_at ? '· last login ' + fmt(l.last_login_at, { day: 'numeric', month: 'short' }) : '· not logged in yet'}`;
     }
     function draw() {
-      inEl.innerHTML = `<p class="bt-hint">Instructor app: <b>${location.origin}/instructor/</b> — instructors choose their name and type their 4-digit code. Codes are hidden once saved; type a new one to change it.</p>
+      inEl.innerHTML = `<p class="bt-hint">Instructor app: <b>${location.origin}/instructors/</b> — instructors choose their name and type their 4-digit code. Codes are hidden once saved; type a new one to change it.</p>
       <div class="bt-ins-grid">${D.ins.map((i) => `<form class="bt-box bt-ins" data-id="${i.id}">
         <div class="bt-ins-head"><h3>${esc(i.name)}</h3><span class="pill ${i.active ? 'green' : 'red'}">${i.active ? 'Active' : 'Off'}</span></div>
         <div class="bt-login">${loginLine(i)}</div>
@@ -479,7 +479,7 @@
           <div class="bt-st-main"><b>${esc(s.full_name || 'Student')}</b><small>${esc(s.phone || s.email || '')}${extra.get(s.id)?.applying_for ? ' · ' + esc(extra.get(s.id).applying_for) : ''}</small>
             <div class="bt-st-tags">${pk.length ? pk.map((e) => `<span class="pill ${e.total_hours - usedHours(e.id) > 0 ? 'green' : 'red'}">${esc(e.package_name)} · ${Math.max(0, e.total_hours - usedHours(e.id))} h left</span>`).join('') : '<span class="pill amber">No package</span>'}
             ${nx ? `<span class="pill">Next: ${fmt(nx.requested_start, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} · ${esc(iName(nx.assigned_instructor_id))}</span>` : ''}</div></div>
-          <div class="bt-st-act"><button type="button" class="admin-btn" data-book="${s.id}">Book</button><button type="button" class="admin-btn secondary" data-enrol="${s.id}">Enrol</button><a class="admin-btn secondary" href="../students/student.html?id=${encodeURIComponent(s.id)}">Open</a></div></div>`;
+          <div class="bt-st-act"><button type="button" class="admin-btn" data-book="${s.id}">Book</button><button type="button" class="admin-btn secondary" data-enrol="${s.id}">Enrol</button><a class="admin-btn secondary" href="/admin-dashboard/students/student.html?id=${encodeURIComponent(s.id)}">Open</a></div></div>`;
       }).join('') + (list.length > 60 ? `<div class="bt-empty">Showing 60 of ${list.length}. Search to narrow down.</div>` : '') : '<div class="bt-empty">No students match.</div>';
       stEl.querySelectorAll('[data-book]').forEach((b) => (b.onclick = () => { document.querySelector('.bt-tabs [data-open="new"]')?.click(); window.dispatchEvent(new CustomEvent('bt:book-student', { detail: b.dataset.book })); }));
       stEl.querySelectorAll('[data-enrol]').forEach((b) => (b.onclick = () => enrolDialog(b.dataset.enrol)));
