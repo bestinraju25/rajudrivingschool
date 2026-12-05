@@ -1,0 +1,26 @@
+{
+  "name": "Raju Driving School — BADGE Mock Test",
+  "short_name": "Raju BADGE",
+  "description": "Raju Driving School Chalakudy · BADGE Mock Test · 9447351132",
+  "lang": "ml",
+  "start_url": "./offline.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#edf2f4",
+  "theme_color": "#102b35",
+  "icons": [
+    {
+      "src": "./app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

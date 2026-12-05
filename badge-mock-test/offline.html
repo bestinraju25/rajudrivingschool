@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Raju Badge Test">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+<meta name="description" content="ബാഡ്ജ് മോക്ക് ടെസ്റ്റ് — സ്കൂൾ പരിശീലനവും പരീക്ഷയും">
+<title>RAJU DRIVING SCHOOL · BADGE MOCK TEST</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap');
+:root{font-family:'Noto Sans Malayalam',system-ui,sans-serif;color:#192b31;background:#edf2f4;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#172b32;--muted:#708087;--teal:#124451;--teal2:#1e6573;--gold:#f3bb54;--line:#dfe7e9;--surface:#fff;--green:#24845d;--red:#b94f42}
+*{box-sizing:border-box}html,body,#app{width:100%;min-height:100%;margin:0}body{min-width:320px;min-height:100dvh}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;background:var(--teal);color:#fff;box-shadow:0 5px 16px #102f3918;transition:background .15s,transform .15s}.btn:hover:not(:disabled){background:var(--teal2);transform:translateY(-1px)}.btn.gold{background:var(--gold);color:#19333a;box-shadow:none}.btn.light{background:#edf3f4;color:#24434c;box-shadow:none}.btn.outline{background:transparent;color:var(--teal);border:1px solid #cbd9dd;box-shadow:none}.btn.block{width:100%}.muted{color:var(--muted);line-height:1.8}.eyebrow{font-size:11px;letter-spacing:.08em;font-weight:800;color:#ad7a28;margin:0 0 8px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;background:var(--gold);color:#18343b;font-weight:900;font-size:21px;border-radius:12px;flex:none}.brand strong{display:block;font-size:15px}.brand small{display:block;font-size:11px;color:#859399;margin-top:2px}
+/* Gate and dashboard */
+.gate{min-height:100dvh;display:grid;grid-template-columns:minmax(280px,42%) 1fr;background:#f7f9fa}.gate-aside{padding:clamp(28px,5vw,76px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 100% 10%,#ffffff13,transparent 32%),linear-gradient(145deg,#0e2a34,#1a5260);color:#fff}.gate-aside .brand-mark{width:58px;height:58px;font-size:30px;border-radius:17px;margin-bottom:35px}.gate-aside h1{font-size:clamp(34px,4.4vw,58px);line-height:1.45;margin:0}.gate-aside p{color:#c3d6da;max-width:440px;line-height:2}.gate-side-note{margin-top:24px;color:#d5e4e6;font-size:12px}.gate-form-wrap{display:grid;place-items:center;padding:26px}.gate-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,38px);box-shadow:0 22px 65px #18343d0b}.gate-card h2{font-size:25px;margin:0 0 6px}.gate-card p{font-size:13px}.field{display:grid;gap:8px;margin:22px 0 14px;font-size:13px;font-weight:800}.field input{width:100%;height:54px;border:1px solid #d8e2e5;border-radius:12px;padding:0 16px;font-size:22px;letter-spacing:.3em;outline:none}.field input:focus{border-color:#4f8a97;box-shadow:0 0 0 4px #2c788514}.err{color:#b13d35;min-height:22px;font-size:12px;margin:8px 0}.gate-foot{font-size:11px;color:#859196;margin-top:18px;line-height:1.8}
+.dashboard{min-height:100dvh;background:#f3f6f7}.dash-top{height:68px;padding:0 clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}.dash-top .right{display:flex;align-items:center;gap:10px}.access-chip{background:#edf3f4;padding:8px 13px;border-radius:30px;font-size:11px;color:#31515a;font-weight:700}.dash-body{width:min(1120px,calc(100% - 32px));margin:clamp(22px,4vw,42px) auto 30px}.welcome{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.welcome h1{font-size:clamp(24px,3vw,32px);margin:0 0 4px}.welcome .muted{font-size:13px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:8px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.mode{padding:24px;border-radius:18px;min-height:218px;display:flex;flex-direction:column;align-items:flex-start}.mode.practice{background:linear-gradient(145deg,#fff,#edf6f3);border:1px solid #d8e9e1;color:#193b38}.mode.exam{background:linear-gradient(145deg,#113d49,#1c6170);color:#fff}.mode .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:12px;background:#e1eee8}.mode.exam .ico{background:#ffffff20}.mode h2{font-size:21px;margin:0 0 6px}.mode p{font-size:12px;line-height:1.8;margin:0 0 17px;color:#6a7d7c}.mode.exam p{color:#c9dadd}.mode .btn{margin-top:auto}.mode.practice .btn{background:#246a58}.dash-bottom{display:grid;grid-template-columns:1fr 1.2fr;gap:14px}.info,.history{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}.info h3,.history h3{font-size:15px;margin:0 0 12px}.info-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eff2f3;font-size:12px}.info-row:last-child{border:0}.info-row span{color:var(--muted)}.history-list{display:grid;gap:8px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eef2f3;font-size:12px}.empty{padding:12px 0;color:#879398;font-size:12px}
+/* Examination / practice frame: locked to viewport with no page scrolling */
+.study{height:100dvh;min-height:100dvh;max-height:100dvh;overflow:hidden;background:#eef3f4;display:flex;flex-direction:column}.study-top{height:66px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,3vw,40px);gap:12px}.study-top .brand small{color:#87959a}.top-right{display:flex;align-items:center;gap:9px}.timer-box{min-width:104px;text-align:center;border-radius:11px;padding:7px 10px;background:#f0f5f6}.timer-box span{display:block;font-size:9px;color:#76868c}.timer-box strong{display:block;font-size:20px;line-height:1.4;font-variant-numeric:tabular-nums}.timer-box.total strong{color:#124451}.timer-box.question strong{color:#a66c24}.study-progress{height:4px;flex:none;background:#e2e9ea}.study-progress>div{height:100%;background:#2c9274;transition:width .2s}.study-main{width:min(1040px,calc(100% - 34px));margin:auto;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(9px,2vh,22px) 0}.study-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#6e7d82;font-size:12px}.meta-pill{padding:6px 10px;border-radius:30px;background:#e4eeee;color:#38565c;font-weight:700}.study-card{min-height:0;background:#fff;border:1px solid #e0e8ea;border-radius:20px;padding:clamp(18px,3vw,34px);box-shadow:0 16px 48px #19353d0a;display:flex;flex-direction:column}.question-no{font-size:11px;font-weight:900;letter-spacing:.06em;color:#b17a29}.question-text{font-size:clamp(19px,2.4vw,29px);line-height:1.7;font-weight:800;margin:7px 0 clamp(12px,2vh,22px);overflow-wrap:anywhere}.choices{display:grid;gap:9px}.choice{width:100%;display:flex;align-items:center;gap:12px;min-height:58px;text-align:left;padding:10px 13px;background:#fff;border:1px solid #dbe4e6;border-radius:13px;color:#263d43;font-size:clamp(13px,1.45vw,16px);line-height:1.55;transition:.12s}.choice:focus-visible{outline:3px solid #75aeb8;outline-offset:2px}.choice.selected{border:2px solid #226879;background:#f0f8f9;padding:9px 12px}.choice-key{flex:none;width:32px;height:32px;border-radius:9px;background:#edf2f3;color:#49636a;display:grid;place-items:center;font-size:13px;font-weight:900}.choice.selected .choice-key{background:#1b6878;color:#fff}.choice-text{flex:1;min-width:0}.choice-indicator{flex:none;font-size:18px;font-weight:900;color:#1d6b7b}.choice.correct{border-color:#3b9a69;background:#eff9f2}.choice.correct .choice-key{background:#2c8d5b;color:#fff}.choice.incorrect{border-color:#cb6a56;background:#fff2ef}.feedback{margin-top:12px;padding:10px 13px;border-radius:11px;font-size:12px;line-height:1.7}.feedback.good{color:#236f4b;background:#eef8f1}.feedback.bad{color:#9b4a39;background:#fff2ee}.study-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:clamp(14px,2vh,22px)}.study-actions .right{display:flex;gap:9px}.key-note{font-size:10px;color:#8c999d;text-align:center;margin:9px 0 0}.exam-bottom-note{display:flex;justify-content:space-between;gap:12px;color:#879397;font-size:10px;margin-top:10px}.confirm-btn{min-width:180px}.exam-side{display:none}
+.countdown-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#245b68 0%,#123b48 54%,#0a2029 100%);color:#fff;text-align:center;padding:24px}.countdown-inner{display:grid;justify-items:center;gap:14px}.countdown-brand{font-size:12px;letter-spacing:.13em;font-weight:800;color:#d5e5e8}.countdown-number{font-size:clamp(90px,22vw,180px);font-weight:900;line-height:1;color:#f4c15e;text-shadow:0 12px 30px #0005;animation:countPop .32s ease-out}.countdown-caption{font-size:clamp(14px,2vw,20px);color:#e5eff1}@keyframes countPop{from{transform:scale(.7);opacity:.3}to{transform:scale(1);opacity:1}}
+.result-wrap{height:100dvh;display:grid;place-items:center;padding:18px;background:#eef3f4;overflow:auto}.result-card{width:min(480px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,34px);text-align:center;box-shadow:0 16px 50px #19353d0b}.result-icon{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900}.result-icon.good{background:#e6f6ec;color:#21845a}.result-icon.bad{background:#fff0eb;color:#b55a42}.result-card h1{font-size:24px;margin:0 0 5px}.score{font-size:48px;font-weight:900;color:#173f4a;margin:16px 0 2px}.score small{font-size:15px;color:#819095}.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f3f7f7;border-radius:12px;padding:13px;margin:16px 0 20px}.result-stats span{display:block;font-size:10px;color:#7c8b90}.result-stats strong{display:block;font-size:15px;margin-top:4px}
+@media(min-width:900px){.study-main{width:min(1050px,calc(100% - 80px))}.study-card{padding:34px 42px}.choices{grid-template-columns:1fr}.question-text{max-width:900px}.exam-bottom-note{font-size:11px}}
+@media(max-width:680px){body{background:#f1f5f6}.gate{grid-template-columns:1fr;min-height:100dvh}.gate-aside{padding:22px 23px 20px;min-height:0}.gate-aside .brand-mark{width:42px;height:42px;font-size:22px;margin-bottom:16px}.gate-aside h1{font-size:30px;line-height:1.3}.gate-aside p{font-size:12px;margin:7px 0}.gate-side-note{margin-top:5px;font-size:10px}.gate-form-wrap{padding:18px;align-items:start}.gate-card{padding:22px;border-radius:17px}.gate-card h2{font-size:21px}.field{margin:15px 0 9px}.field input{height:50px}.dash-top{height:58px;padding:0 12px}.dash-top .brand strong{font-size:12px}.dash-top .brand small{display:none}.access-chip{display:none}.dash-body{width:calc(100% - 24px);margin:19px auto 20px}.welcome{align-items:start;margin-bottom:14px}.welcome h1{font-size:23px}.welcome .muted{font-size:11px}.stats{gap:7px;margin-bottom:10px}.stat{padding:11px;border-radius:12px}.stat span{font-size:9px}.stat strong{font-size:20px;margin-top:5px}.modes{grid-template-columns:1fr;gap:9px;margin-bottom:10px}.mode{min-height:0;padding:16px;border-radius:14px}.mode .ico{width:34px;height:34px;font-size:18px;margin-bottom:8px}.mode h2{font-size:17px}.mode p{font-size:10px;margin-bottom:10px}.mode .btn{padding:10px 14px;font-size:12px}.dash-bottom{grid-template-columns:1fr;gap:9px}.info,.history{padding:14px;border-radius:13px}.info h3,.history h3{font-size:13px;margin-bottom:7px}.info-row{font-size:10px;padding:6px 0}.history-list{gap:3px}.history-item{font-size:10px;padding:6px 0}
+.study-top{height:56px;padding:0 10px;gap:7px}.study-top .brand{gap:7px}.study-top .brand-mark{width:31px;height:31px;border-radius:9px;font-size:16px}.study-top .brand strong{font-size:11px}.study-top .brand small{display:none}.top-right{gap:5px}.timer-box{min-width:68px;padding:5px 6px;border-radius:8px}.timer-box span{font-size:8px}.timer-box strong{font-size:15px}.study-top .btn{padding:8px 9px;font-size:10px;border-radius:9px}.study-main{width:calc(100% - 18px);padding:8px 0;justify-content:center}.study-meta{font-size:9px;margin-bottom:7px}.meta-pill{padding:4px 8px}.study-card{padding:13px 12px;border-radius:15px}.question-no{font-size:9px}.question-text{font-size:clamp(15px,4.6vw,19px);line-height:1.55;margin:5px 0 10px}.choices{gap:6px}.choice{min-height:44px;padding:8px 9px;gap:8px;font-size:clamp(11px,3.1vw,13px);line-height:1.42;border-radius:10px}.choice.selected{padding:7px 8px}.choice-key{width:27px;height:27px;font-size:11px;border-radius:7px}.choice-indicator{font-size:15px}.feedback{padding:7px 9px;font-size:10px;margin-top:7px}.study-actions{padding-top:9px;gap:6px}.study-actions .btn{min-height:40px;padding:9px 10px;font-size:10px;border-radius:9px}.study-actions .right{gap:5px}.study-actions .right .btn{min-width:0}.study-actions .outline{white-space:nowrap}.confirm-btn{min-width:0}.key-note{font-size:8px;margin:5px 0 0}.exam-bottom-note{font-size:8px;margin-top:5px}.result-card{padding:22px 17px}.result-card h1{font-size:20px}.score{font-size:40px}}
+@media(max-height:690px) and (min-width:681px){.study-top{height:54px}.study-main{padding:7px 0}.study-meta{margin-bottom:6px}.study-card{padding:17px 24px}.question-text{font-size:21px;margin:5px 0 9px}.choice{min-height:48px;padding:7px 11px}.study-actions{padding-top:9px}.key-note{margin-top:5px}.exam-bottom-note{margin-top:5px}}
+@media(max-height:760px) and (max-width:680px){.gate-aside{padding:14px 18px}.gate-aside .brand-mark{display:none}.gate-aside h1{font-size:24px}.gate-aside p{display:none}.gate-form-wrap{padding:10px 15px}.gate-card{padding:16px}.gate-card .muted{margin:4px 0}.field{margin:10px 0 5px}.study-main{padding:4px 0}.study-card{padding:10px}.question-text{font-size:15px;margin:3px 0 7px}.choice{padding:6px 8px}.choice-key{width:24px;height:24px}.study-actions{padding-top:6px}}
+
+/* Raju Driving School branding */
+.brand-lockup{gap:10px;min-width:0}
+.brand-logo{display:block;width:54px;height:45px;object-fit:contain;flex:none}
+.brand-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand-copy strong{font-size:13px;line-height:1.35;letter-spacing:.01em}
+.brand-copy small{font-size:10px;line-height:1.35;color:#788990;font-weight:700}
+.brand-phone{color:inherit;text-decoration:none}
+.brand-phone:hover{text-decoration:underline}
+.gate-logo{display:block;width:min(260px,90%);height:196px;object-fit:contain;object-position:left center;margin:0 0 6px}
+.gate-brandline{font-size:14px;font-weight:900;letter-spacing:.04em;color:#fff;margin:0 0 4px;line-height:1.5}
+.gate-phone{display:inline-block;color:#f3c25f;text-decoration:none;font-size:16px;font-weight:900;letter-spacing:.04em;margin:0 0 20px}
+.result-brand{justify-content:center;margin:0 auto 16px;max-width:100%;}
+.result-brand .brand-logo{width:58px;height:50px}
+.result-brand .brand-copy strong{font-size:12px}
+.result-brand .brand-copy small{font-size:9px}
+@media(max-width:680px){
+ .gate-logo{width:150px;height:105px;object-position:left center;margin-bottom:2px}
+ .gate-brandline{font-size:10px;margin-bottom:0}
+ .gate-phone{font-size:13px;margin-bottom:8px}
+ .brand-logo{width:43px;height:36px}
+ .brand-copy strong{font-size:11px;line-height:1.2}
+ .brand-copy small{display:block!important;font-size:8px;line-height:1.2;white-space:nowrap}
+ .dash-top .brand{gap:7px}
+ .study-top .brand{gap:5px;max-width:46%;}
+ .study-top .brand-logo{width:34px;height:30px}
+ .study-top .brand-copy{max-width:calc(100% - 39px)}
+ .study-top .brand-copy strong{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .study-top .brand-copy small{font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .study-top{padding:0 7px;gap:4px}
+ .top-right{gap:4px}
+ .timer-box{min-width:53px;padding:4px 4px}
+ .timer-box span{font-size:7px}
+ .timer-box strong{font-size:13px}
+ .study-top .btn{padding:7px 7px;font-size:9px}
+}
+@media(max-height:760px) and (max-width:680px){.gate-logo{display:none}.gate-brandline{font-size:10px}.gate-phone{margin-bottom:5px}}
+
+</style>
+</head>
+<body><div id="app"></div>
+<script src="./question-bank.js"></script>
+<script>
+const starterQuestions = [
+  {
+    sourceNo: 1,
+    question: 'ഒരു പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവർ എന്ത് ചെയ്യരുത്?',
+    options: [
+      'പുകവലിച്ചുകൊണ്ടോ ലഹരി പദാർത്ഥങ്ങൾ ചവച്ചുകൊണ്ടോ വാഹനം ഓടിക്കരുത്',
+      'യാത്രക്കാരോട് സൗഹൃദമായി സംസാരിക്കണം',
+      'വാഹനം വൃത്തിയായി സൂക്ഷിക്കണം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 2,
+    question: 'ഒരു പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവർ യാത്രക്കാരോട് എന്ത് ചെയ്യരുത്?',
+    options: [
+      'യാത്രക്കാരെ വിളിച്ച് കയറ്റരുത്',
+      'യാത്രക്കാരെ സുരക്ഷിതമായി കയറ്റണം',
+      'യാത്രക്കാരെ ലക്ഷ്യസ്ഥാനത്ത് ഇറക്കണം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 3,
+    question: 'മറ്റ് വാഹനത്തിൽ കയറുകയോ ഇറങ്ങുകയോ ചെയ്യുന്ന യാത്രക്കാരോട് പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവർ എങ്ങനെ പെരുമാറണം?',
+    options: [
+      'അവരെ ശല്യപ്പെടുത്തരുത്',
+      'അവരെ വേഗത്തിൽ കയറാൻ നിർബന്ധിക്കണം',
+      'ഹോൺ മുഴക്കി ഭയപ്പെടുത്തണം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 4,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിൽ ആരെയാണ് കയറ്റരുത്?',
+    options: [
+      'പകർച്ചവ്യാധിയുള്ള യാത്രക്കാരെ',
+      'മുതിർന്ന പൗരന്മാരെ',
+      'സാധുവായ ടിക്കറ്റുള്ള യാത്രക്കാരെ'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 5,
+    question: 'യാത്രക്കാരെ കയറ്റിയിരിക്കുമ്പോൾ പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവർ എന്ത് ചെയ്യരുത്?',
+    options: [
+      'ഇന്ധനം നിറയ്ക്കരുത്',
+      'വേഗത കുറയ്ക്കരുത്',
+      'സിഗ്നൽ നൽകരുത്'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 6,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവർ ചാർജ് ഈടാക്കുമ്പോൾ എന്ത് പാലിക്കണം?',
+    options: [
+      'ഗവൺമെന്റ് നിശ്ചയിച്ച ചാർജിൽ കൂടുതൽ വാങ്ങരുത്',
+      'യാത്രക്കാരോട് ഇഷ്ടമുള്ള ചാർജ് വാങ്ങാം',
+      'ദൂരം നോക്കാതെ ഇരട്ട ചാർജ് വാങ്ങണം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 7,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവർ എപ്പോഴും എന്ത് ഉറപ്പുവരുത്തണം?',
+    options: [
+      'വാഹനത്തിന് യാന്ത്രിക തകരാറില്ലെന്ന്',
+      'വാഹനത്തിന്റെ നിറം മാറ്റിയിട്ടുണ്ടെന്ന്',
+      'വാഹനത്തിൽ അധിക യാത്രക്കാരുണ്ടെന്ന്'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 8,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിൽ പ്രവർത്തനക്ഷമമാക്കേണ്ടതല്ലാത്തതായി നൽകിയിരിക്കുന്നത് ഏത്?',
+    options: [
+      'എയർ ഹോൺ',
+      'ബ്രേക്ക് ലൈറ്റ്',
+      'സൂചക ലൈറ്റ്'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 9,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവർ എന്ത് ഉറപ്പുവരുത്തണം?',
+    options: [
+      'ആവശ്യമായ ഇന്ധനം ഉണ്ടെന്ന്',
+      'ടാങ്കിൽ ഇന്ധനം പരമാവധി നിറച്ചിട്ടുണ്ടെന്ന് മാത്രം',
+      'യാത്രയ്ക്കിടെ ഇന്ധനം തീരട്ടെയെന്ന്'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 10,
+    question: 'പെർമിറ്റ് എന്നാൽ എന്ത്?',
+    options: [
+      'ട്രാൻസ്‌പോർട്ട് വാഹനമായി ഓടിക്കാൻ അനുവദിച്ചുകൊണ്ട് നൽകുന്ന സമ്മതപത്രം',
+      'വാഹനത്തിന്റെ ഉടമസ്ഥാവകാശ സർട്ടിഫിക്കറ്റ്',
+      'ഡ്രൈവറുടെ തിരിച്ചറിയൽ കാർഡ്'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 11,
+    question: 'പെർമിറ്റിന്റെ കാലാവധി എത്രയാണ്?',
+    options: ['5 വർഷം', '10 വർഷം', '1 വർഷം'],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 12,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവറുടെ കടമ അല്ലാത്തത് ഏത്?',
+    options: [
+      'യാത്രക്കാരെ പരമാവധി വിളിച്ച് കയറ്റണം',
+      'യാത്രക്കാരുടെ സുരക്ഷ ഉറപ്പാക്കണം',
+      'വാഹനത്തിന്റെ നിയമപരമായ രേഖകൾ കൈവശം വയ്ക്കണം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 13,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവറുടെ കടമ അല്ലാത്തത് ഏത്?',
+    options: [
+      'മദ്യപിച്ച യാത്രക്കാരെ അവർ ആവശ്യപ്പെട്ടാൽ കയറ്റുക',
+      'യാത്രക്കാരോട് മാന്യമായി പെരുമാറുക',
+      'യാത്രക്കാരുടെ സുരക്ഷ ഉറപ്പാക്കുക'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 14,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവറുടെ കടമ അല്ലാത്തത് ഏത്?',
+    options: [
+      'യാത്രക്കാരെ കയറ്റി മാത്രം ഇന്ധനം നിറയ്ക്കുക',
+      'ഇന്ധനം നിറയ്ക്കുന്നതിന് മുമ്പ് യാത്രക്കാരെ സുരക്ഷിതമായി ഇറക്കുക',
+      'ഇന്ധനം നിറയ്ക്കുമ്പോൾ സുരക്ഷാ നിർദ്ദേശങ്ങൾ പാലിക്കുക'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 15,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവറുടെ കടമ അല്ലാത്തത് ഏത്?',
+    options: [
+      'എത്തിച്ചേരേണ്ട സ്ഥലത്ത് ഏറ്റവും ദൂരം കൂടിയ വഴിയിൽ സഞ്ചരിക്കുക',
+      'അനുവദിച്ച റൂട്ടിലൂടെ യാത്ര ചെയ്യുക',
+      'യാത്രക്കാരെ ലക്ഷ്യസ്ഥാനത്ത് സുരക്ഷിതമായി എത്തിക്കുക'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 16,
+    question: 'ഫിറ്റ്നസ് സർട്ടിഫിക്കറ്റ് എന്നാൽ എന്ത്?',
+    options: [
+      'ട്രാൻസ്‌പോർട്ട് വാഹനങ്ങളുടെ സാങ്കേതിക യോഗ്യത പരിശോധിച്ച് വർഷാവർഷം നൽകുന്ന സമ്മതപത്രം',
+      'ഡ്രൈവറുടെ പ്രായം തെളിയിക്കുന്ന സർട്ടിഫിക്കറ്റ്',
+      'വാഹനത്തിന്റെ ഇൻഷുറൻസ് അടച്ചതിന്റെ രസീത്'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 17,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിന്റെ ഡ്രൈവറുടെ കടമ അല്ലാത്തത് ഏത്?',
+    options: [
+      'ചരക്ക് ലോറിയിൽ വാടകയ്ക്ക് യാത്രക്കാരെ കയറ്റണം',
+      'യാത്രക്കാരെ അനുവദിച്ച സീറ്റുകളിൽ മാത്രം ഇരുത്തണം',
+      'യാത്രക്കാരുടെ സുരക്ഷ ഉറപ്പാക്കണം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 18,
+    question: 'പബ്ലിക് സർവീസ് വാഹനത്തിൽ ജോലി ചെയ്യുന്ന ഡ്രൈവറുടെ കടമ അല്ലാത്തത് ഏത്?',
+    options: [
+      'യാത്രക്കാരെ ആകർഷിക്കുന്ന വിധത്തിൽ അലറി വിളിക്കണം',
+      'യാത്രക്കാരോട് മാന്യമായി സംസാരിക്കണം',
+      'നിയമാനുസൃതമായി വാഹനം ഓടിക്കണം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 19,
+    question: 'ഫിറ്റ്നസ് സർട്ടിഫിക്കറ്റിന്റെ കാലാവധി എത്രയാണ്?',
+    options: [
+      'പുതിയ വാഹനങ്ങൾക്ക് 2 വർഷം, മറ്റ് വാഹനങ്ങൾക്ക് 1 വർഷം',
+      'എല്ലാ വാഹനങ്ങൾക്കും 5 വർഷം',
+      'പുതിയ വാഹനങ്ങൾക്ക് 1 വർഷം, മറ്റ് വാഹനങ്ങൾക്ക് 2 വർഷം'
+    ],
+    correctIndex: 0
+  },
+  {
+    sourceNo: 20,
+    question: 'സ്വഭാവ സർട്ടിഫിക്കറ്റ് നൽകാൻ അധികാരപ്പെടുത്തിയിട്ടില്ലാത്ത ഉദ്യോഗസ്ഥൻ ആര്?',
+    options: [
+      'സബ് ഇൻസ്പെക്ടർ ഓഫ് പോലീസ്',
+      'ജില്ലാ മജിസ്ട്രേറ്റ്',
+      'തഹസിൽദാർ'
+    ],
+    correctIndex: 0
+  }
+];
+starterQuestions.push(...(window.BADGE_EXTRA_QUESTIONS || []));
+const ACCESS_CODE='1132', TEST_SIZE=20, TOTAL_SECONDS=600, QUESTION_SECONDS=30, PASS_MARK=12;
+const root=document.getElementById('app');
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const timeLabel=s=>`${pad(Math.floor(Math.max(0,s)/60))}:${pad(Math.max(0,s)%60)}`;
+const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+function loadHistory(){try{return JSON.parse(localStorage.getItem('badge_mock_history_v2')||'[]');}catch{return [];}}
+function saveHistory(r){const h=loadHistory();h.unshift(r);localStorage.setItem('badge_mock_history_v2',JSON.stringify(h.slice(0,30)));}
+// Keep every option attached to its original correctness, then place correct answers in a balanced, varying position.
+function arrangeOptions(q,desiredIndex){const correct=q.options[q.correctIndex];const wrong=q.options.filter((_,i)=>i!==q.correctIndex);const shuffledWrong=shuffle(wrong);const out=[...shuffledWrong];out.splice(Math.max(0,Math.min(2,desiredIndex)),0,correct);return {...q,options:out,correctIndex:Math.max(0,Math.min(2,desiredIndex))};}
+function balancedPositions(count){const positions=[];while(positions.length<count)positions.push(...shuffle([0,1,2]));return shuffle(positions).slice(0,count);}
+function makeOptionBalancedBank(items){const positions=balancedPositions(items.length);return items.map((q,i)=>arrangeOptions(q,positions[i]));}
+function renderLogin(message=''){
+ root.innerHTML=`<div class="gate"><section class="gate-aside"><img class="gate-logo" src="./raju-driving-school.png" alt="Raju Driving School Chalakudy logo"><p class="gate-brandline">RAJU DRIVING SCHOOL CHALAKUDY</p><a class="gate-phone" href="tel:+919447351132">9447351132</a><p class="eyebrow">സ്കൂൾ പരീക്ഷാ പോർട്ടൽ</p><h1>ബാഡ്ജ്<br>മോക്ക് ടെസ്റ്റ്</h1><p>ബാഡ്ജ് പരീക്ഷയ്ക്കുള്ള മലയാളം പരിശീലനവും സമയബന്ധിതമായ മോക്ക് ടെസ്റ്റും.</p><div class="gate-side-note">● സ്കൂൾ പ്രവേശനം മാത്രം</div></section><section class="gate-form-wrap"><div class="gate-card"><p class="eyebrow">സ്വാഗതം</p><h2>സ്കൂൾ പ്രവേശനം</h2><p class="muted">തുടരാൻ സ്കൂൾ ആക്സസ് കോഡ് നൽകുക.</p><form id="accessForm"><label class="field">ആക്സസ് കോഡ്<input name="code" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••" required></label><button class="btn block" type="submit">പ്രവേശിക്കുക <span>→</span></button></form><div class="err" id="loginError">${esc(message)}</div><div class="gate-foot">ആക്സസ് കോഡ് സ്കൂൾ അധികൃതർ നൽകുന്നതാണ്.</div></div></section></div>`;
+ $('#accessForm').addEventListener('submit',e=>{e.preventDefault();const v=String(new FormData(e.currentTarget).get('code')||'').trim();if(v!==ACCESS_CODE){$('#loginError').textContent='ആക്സസ് കോഡ് ശരിയല്ല. വീണ്ടും പരിശോധിക്കുക.';e.currentTarget.reset();return;}sessionStorage.setItem('badge_access_ok','1');renderDashboard();});
+}
+function renderDashboard(){window.onkeydown=null;const history=loadHistory();const passed=history.filter(x=>x.passed).length;const avg=history.length?Math.round(history.reduce((s,x)=>s+x.score,0)/history.length):0;
+ root.innerHTML=`<div class="dashboard"><header class="dash-top"><div class="brand brand-lockup"><img class="brand-logo" src="./raju-driving-school.png" alt="Raju Driving School"><div class="brand-copy"><strong>RAJU DRIVING SCHOOL CHALAKUDY</strong><small><a class="brand-phone" href="tel:+919447351132">9447351132</a> · ബാഡ്ജ് മോക്ക് ടെസ്റ്റ്</small></div></div><div class="right"><span class="access-chip">പ്രവേശനം സജീവമാണ്</span><button class="btn outline" id="logout">പുറത്തുകടക്കുക</button></div></header><main class="dash-body"><section class="welcome"><div><p class="eyebrow">സ്കൂൾ ഡാഷ്ബോർഡ്</p><h1>പരിശീലനത്തിലേക്ക് സ്വാഗതം</h1><p class="muted">പ്രാക്ടീസ് ചെയ്ത് പരിചയപ്പെടുക, തുടർന്ന് മോക്ക് ടെസ്റ്റ് എഴുതുക.</p></div></section><section class="stats"><article class="stat"><span>ലഭ്യമായ ചോദ്യങ്ങൾ</span><strong>${starterQuestions.length}</strong></article><article class="stat"><span>പരീക്ഷകൾ പൂർത്തിയാക്കി</span><strong>${history.length}</strong></article><article class="stat"><span>വിജയിച്ച പരീക്ഷകൾ</span><strong>${passed}</strong></article></section><section class="modes"><article class="mode practice"><div class="ico">📖</div><p class="eyebrow">സമയപരിധിയില്ലാതെ</p><h2>പ്രാക്ടീസ് സെഷൻ</h2><p>ലഭ്യമായ മുഴുവൻ ചോദ്യങ്ങളും ക്രമത്തിൽ ഒന്നൊന്നായി പഠിക്കാം. ശരിയുത്തരം പരിശോധിക്കാം.</p><button class="btn" id="practiceStart">പ്രാക്ടീസ് ആരംഭിക്കുക · 185 ചോദ്യങ്ങൾ →</button></article><article class="mode exam"><div class="ico">✎</div><p class="eyebrow">സമയബന്ധിത പരീക്ഷ</p><h2>ബാഡ്ജ് മോക്ക് ടെസ്റ്റ്</h2><p>20 ചോദ്യങ്ങൾ · 10 മിനിറ്റ് · വിജയിക്കാൻ 12 മാർക്ക്. ഓരോ തവണയും ലഭ്യമായ മുഴുവൻ ബാങ്കിൽ നിന്ന് 20 ചോദ്യങ്ങൾ ക്രമരഹിതമായി തിരഞ്ഞെടുക്കും.</p><button class="btn gold" id="examStart">പരീക്ഷ ആരംഭിക്കുക →</button></article></section><section class="dash-bottom"><article class="info"><h3>പരീക്ഷാ ക്രമീകരണം</h3><div class="info-row"><span>ചോദ്യങ്ങൾ</span><strong>20</strong></div><div class="info-row"><span>സമയം</span><strong>10 മിനിറ്റ്</strong></div><div class="info-row"><span>ഓരോ ചോദ്യത്തിനും പരമാവധി</span><strong>30 സെക്കൻഡ്</strong></div><div class="info-row"><span>വിജയ മാർക്ക്</span><strong>12 / 20</strong></div></article><article class="history"><h3>ഈ ഉപകരണത്തിലെ പരീക്ഷാ ഫലങ്ങൾ</h3><div class="history-list">${history.length?history.slice(0,5).map(r=>`<div class="history-item"><span>${new Date(r.date).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</span><strong>${r.score}/20 · ${r.passed?'വിജയം':'പരാജയം'}</strong></div>`).join(''):'<div class="empty">ഇതുവരെ പരീക്ഷാ ഫലങ്ങളില്ല.</div>'}</div></article></section></main></div>`;
+ $('#logout').onclick=()=>{sessionStorage.removeItem('badge_access_ok');renderLogin();};$('#practiceStart').onclick=beginPractice;$('#examStart').onclick=startExam;
+}
+function beginPractice(){const bank=makeOptionBalancedBank([...starterQuestions].sort((a,b)=>a.sourceNo-b.sourceNo)).map(q=>({...q,id:`p-${q.sourceNo}`}));state.practice={questions:bank,index:0,selected:{},checked:{}};renderPractice();}
+const state={practice:null,exam:null,timer:null};
+function renderPractice(){const p=state.practice;if(!p)return;const q=p.questions[p.index],selected=p.selected[q.id],checked=Object.hasOwn(p.checked,q.id),isCorrect=p.checked[q.id]===true,checkedCount=Object.keys(p.checked).length;
+ renderStudyFrame({mode:'practice',index:p.index,total:p.questions.length,q,selected,checked,correct:isCorrect,feedback:checked?`<div class="feedback ${isCorrect?'good':'bad'}"><strong>${isCorrect?'ശരിയുത്തരം!':'ഈ ഉത്തരം ശരിയല്ല.'}</strong><br>ശരിയായ ഉത്തരം: ${esc(q.options[q.correctIndex])}</div>`:'',footerLeft:`പരിശോധിച്ചത് ${checkedCount} / ${p.questions.length}`,prevDisabled:p.index===0,nextLabel:p.index===p.questions.length-1?'പൂർത്തിയാക്കുക':'അടുത്ത ചോദ്യം →',canCheck:selected!==undefined&&!checked,confirmLabel:'ഉത്തരം പരിശോധിക്കുക'});
+ $('#studyExit').onclick=()=>{state.practice=null;renderDashboard();};$('#studyPrev').onclick=()=>{p.index--;renderPractice();};$('#studyNext').onclick=()=>{if(p.index===p.questions.length-1){state.practice=null;renderDashboard();}else{p.index++;renderPractice();}};$('#studyConfirm').onclick=checkPractice;
+ root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>selectPractice(Number(b.dataset.choice)));
+ window.onkeydown=e=>{if(!state.practice||e.altKey||e.ctrlKey||e.metaKey)return;if(['1','2','3'].includes(e.key)){e.preventDefault();selectPractice(Number(e.key)-1);}else if(e.key==='Enter'){e.preventDefault();if(Object.hasOwn(p.checked,q.id)){if(p.index<p.questions.length-1){p.index++;renderPractice();}else{state.practice=null;renderDashboard();}}else checkPractice();}};
+}
+function selectPractice(i){const p=state.practice;if(!p)return;const q=p.questions[p.index];if(Object.hasOwn(p.checked,q.id))return;p.selected[q.id]=i;renderPractice();}
+function checkPractice(){const p=state.practice;if(!p)return;const q=p.questions[p.index];if(p.selected[q.id]===undefined)return;p.checked[q.id]=p.selected[q.id]===q.correctIndex;renderPractice();}
+let countdownAudioContext=null;
+function startExam(){if(starterQuestions.length<TEST_SIZE){showMessage('ചോദ്യങ്ങൾ മതിയാകുന്നില്ല','മോക്ക് ടെസ്റ്റ് ആരംഭിക്കാൻ കുറഞ്ഞത് 20 ചോദ്യങ്ങൾ ആവശ്യമാണ്.');return;}prepareCountdownAudio();showExamCountdown(launchExam);}
+function prepareCountdownAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!countdownAudioContext)countdownAudioContext=new AC();if(countdownAudioContext.state==='suspended')countdownAudioContext.resume();}catch(_){countdownAudioContext=null;}}
+function playCountdownTick(final=false){try{const ctx=countdownAudioContext;if(!ctx)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=final?1120:820;gain.gain.setValueAtTime(0.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(final?0.11:0.065,ctx.currentTime+0.008);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+(final?0.18:0.075));osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+(final?0.19:0.08));}catch(_){/* audio is optional; countdown still works */}}
+function showExamCountdown(onComplete){let value=3;root.innerHTML=`<div class="countdown-overlay"><div class="countdown-inner"><div class="countdown-brand">RAJU DRIVING SCHOOL CHALAKUDY</div><div class="countdown-number" id="countValue">3</div><div class="countdown-caption">പരീക്ഷ ആരംഭിക്കുന്നു · തയ്യാറാകൂ</div><div class="countdown-caption" style="font-size:11px;opacity:.7">ടിക്ക്… ടിക്ക്…</div></div></div>`;const step=()=>{if(value>0){const el=$('#countValue');if(el){el.textContent=String(value);el.style.animation='none';void el.offsetWidth;el.style.animation='countPop .32s ease-out';}playCountdownTick();value--;window.setTimeout(step,850);}else{const el=$('#countValue');if(el){el.textContent='GO!';el.style.animation='none';void el.offsetWidth;el.style.animation='countPop .32s ease-out';}playCountdownTick(true);window.setTimeout(onComplete,450);}};step();}
+function launchExam(){const order=shuffle([...starterQuestions]).slice(0,TEST_SIZE);const positions=balancedPositions(order.length);const questions=order.map((q,i)=>({...arrangeOptions(q,positions[i]),id:`e-${q.sourceNo}-${i}`}));state.exam={questions,index:0,answers:{},started:Date.now(),questionStarted:Date.now(),submitting:false,lastTickSecond:null};renderExam();runTimer();}
+function renderExam(){const t=state.exam;if(!t)return;const q=t.questions[t.index],selected=t.answers[q.id];renderStudyFrame({mode:'exam',index:t.index,total:TEST_SIZE,q,selected,checked:false,feedback:'',footerLeft:'വിജയിക്കാൻ 12 മാർക്ക് ആവശ്യമാണ്',prevDisabled:true,nextLabel:t.index===TEST_SIZE-1?'പരീക്ഷ സമർപ്പിക്കുക':'സ്ഥിരീകരിച്ച് തുടരുക →',canCheck:selected!==undefined,confirmLabel:'',timers:true});
+ $('#studyExit').onclick=()=>confirmExitExam();root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>selectExam(Number(b.dataset.choice)));$('#studyNext').onclick=()=>nextExamQuestion(false);
+ window.onkeydown=e=>{if(!state.exam||e.altKey||e.ctrlKey||e.metaKey)return;if(['1','2','3'].includes(e.key)){e.preventDefault();selectExam(Number(e.key)-1);}else if(e.key==='Enter'){e.preventDefault();if(state.exam.answers[state.exam.questions[state.exam.index].id]!==undefined)nextExamQuestion(false);}};
+}
+function renderStudyFrame({mode,index,total,q,selected,checked,correct,feedback,footerLeft,prevDisabled,nextLabel,canCheck,confirmLabel,timers=false}){const exam=mode==='exam';root.innerHTML=`<div class="study"><header class="study-top"><div class="brand brand-lockup"><img class="brand-logo" src="./raju-driving-school.png" alt="Raju Driving School"><div class="brand-copy"><strong>RAJU DRIVING SCHOOL CHALAKUDY</strong><small><a class="brand-phone" href="tel:+919447351132">9447351132</a> · ${exam?'പരീക്ഷാ ഹാൾ':'പ്രാക്ടീസ് സെഷൻ'}</small></div></div><div class="top-right">${timers?`<div class="timer-box total"><span>ആകെ സമയം</span><strong id="totalTimer">10:00</strong></div><div class="timer-box question"><span>ഈ ചോദ്യം</span><strong id="questionTimer">00:30</strong></div>`:''}<button class="btn outline" id="studyExit">${exam?'പുറത്തുകടക്കുക':'തിരികെ'}</button></div></header><div class="study-progress"><div style="width:${(index+1)/total*100}%"></div></div><main class="study-main"><div class="study-meta"><span>${exam?'പരീക്ഷ':'പ്രാക്ടീസ്'} · ചോദ്യം ${index+1} / ${total}</span></div><section class="study-card"><div class="question-no">ചോദ്യം ${String(index+1).padStart(2,'0')}</div><h1 class="question-text">${esc(q.question)}</h1><div class="choices">${q.options.map((o,i)=>`<button class="choice ${selected===i?'selected':''} ${checked&&i===q.correctIndex?'correct':''} ${checked&&selected===i&&!correct?'incorrect':''}" data-choice="${i}" ${checked?'disabled':''}><span class="choice-key">${i+1}</span><span class="choice-text">${esc(o)}</span><span class="choice-indicator">${selected===i?'✓':''}</span></button>`).join('')}</div>${feedback}<div class="study-actions"><button class="btn outline" id="studyPrev" ${prevDisabled?'disabled':''}>← മുമ്പത്തെ ചോദ്യം</button><div class="right">${!exam&&!checked?`<button class="btn" id="studyConfirm" ${canCheck?'':'disabled'}>${confirmLabel}</button>`:''}<button class="btn ${exam?'gold':'light'} confirm-btn" id="studyNext" ${!exam&&!checked&&index!==total-1?'disabled':''}>${nextLabel}</button></div></div><p class="key-note">കീബോർഡ്: 1 · 2 · 3 ഉപയോഗിച്ച് തിരഞ്ഞെടുക്കുക · ENTER അമർത്തുക</p></section><div class="exam-bottom-note"><span>${footerLeft}</span><span>${exam?'ഓരോ ചോദ്യത്തിനും 30 സെക്കൻഡ് · അവസാന 10 സെക്കൻഡിൽ ടിക്ക് ശബ്ദം · ആകെ സമയം 10 മിനിറ്റ്':'സമയപരിധിയില്ല · എല്ലാ ചോദ്യങ്ങളും ക്രമത്തിൽ'}</span></div></main></div>`;}
+function selectExam(i){const t=state.exam;if(!t)return;const q=t.questions[t.index];t.answers[q.id]=i;const chosen=root.querySelector(`[data-choice="${i}"]`);root.querySelectorAll('[data-choice]').forEach(b=>{b.classList.toggle('selected',Number(b.dataset.choice)===i);b.querySelector('.choice-indicator').textContent=Number(b.dataset.choice)===i?'✓':'';});$('#studyNext').disabled=false;}
+function nextExamQuestion(timedOut){const t=state.exam;if(!t||t.submitting)return;if(t.index>=TEST_SIZE-1){finishExam(timedOut);return;}t.index++;t.questionStarted=Date.now();t.lastTickSecond=null;renderExam();}
+function runTimer(){clearInterval(state.timer);state.timer=setInterval(()=>{const t=state.exam;if(!t)return;const now=Date.now(),totalLeft=TOTAL_SECONDS-Math.floor((now-t.started)/1000),questionLeft=QUESTION_SECONDS-Math.floor((now-t.questionStarted)/1000);const total=$('#totalTimer'),question=$('#questionTimer');if(total)total.textContent=timeLabel(totalLeft);if(question)question.textContent=timeLabel(Math.min(totalLeft,questionLeft));const seconds=Math.max(0,Math.ceil(questionLeft));if(seconds<=10&&seconds>0&&t.lastTickSecond!==seconds){t.lastTickSecond=seconds;playQuestionTick();}if(totalLeft<=0)finishExam(true);else if(questionLeft<=0)nextExamQuestion(true);},200);}
+function playQuestionTick(){try{if(!countdownAudioContext)return;const ctx=countdownAudioContext;if(ctx.state==='suspended')ctx.resume();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=760;gain.gain.setValueAtTime(0.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.038,ctx.currentTime+0.006);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.065);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+0.07);}catch(_){/* countdown sound is optional */}}
+function confirmExitExam(){if(confirm('പരീക്ഷ ഉപേക്ഷിച്ച് പുറത്തുകടക്കണോ? ഇതുവരെ നൽകിയ ഉത്തരങ്ങൾ ഫലത്തിൽ ഉൾപ്പെടും.'))finishExam(true);}
+function finishExam(auto){const t=state.exam;if(!t||t.submitting)return;t.submitting=true;clearInterval(state.timer);window.onkeydown=null;const elapsed=Math.min(TOTAL_SECONDS,Math.floor((Date.now()-t.started)/1000));let score=0;t.questions.forEach(q=>{if(t.answers[q.id]===q.correctIndex)score++;});const result={score,passed:score>=PASS_MARK,elapsed,date:new Date().toISOString(),auto};saveHistory(result);state.exam=null;renderResult(result);}
+function renderResult(r){root.innerHTML=`<div class="result-wrap"><section class="result-card"><div class="brand brand-lockup result-brand"><img class="brand-logo" src="./raju-driving-school.png" alt="Raju Driving School"><div class="brand-copy"><strong>RAJU DRIVING SCHOOL CHALAKUDY</strong><small><a class="brand-phone" href="tel:+919447351132">9447351132</a></small></div></div><div class="result-icon ${r.passed?'good':'bad'}">${r.passed?'✓':'!'}</div><p class="eyebrow">പരീക്ഷാഫലം</p><h1>${r.passed?'അഭിനന്ദനങ്ങൾ!':'പരീക്ഷ പൂർത്തിയായി'}</h1><p class="muted">${r.passed?'നിങ്ങൾ വിജയിച്ചിരിക്കുന്നു.':'ഈ തവണ വിജയിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും പരിശീലിക്കാം.'}</p><div class="score">${r.score}<small> / 20</small></div><div class="result-stats"><div><span>ശരിയുത്തരം</span><strong>${r.score}</strong></div><div><span>തെറ്റ് / ഒഴിവ്</span><strong>${20-r.score}</strong></div><div><span>സമയം</span><strong>${timeLabel(r.elapsed)}</strong></div></div>${r.auto?'<p class="muted">സമയപരിധി അവസാനിച്ചതിനാൽ പരീക്ഷ സമർപ്പിച്ചു.</p>':''}<button class="btn block" id="resultHome">ഡാഷ്ബോർഡിലേക്ക് മടങ്ങുക</button></section></div>`;$('#resultHome').onclick=renderDashboard;}
+function showMessage(title,message){root.innerHTML=`<div class="result-wrap"><section class="result-card"><h1>${esc(title)}</h1><p class="muted">${esc(message)}</p><button class="btn block" id="msgBack">മടങ്ങുക</button></section></div>`;$('#msgBack').onclick=renderDashboard;}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+if(sessionStorage.getItem('badge_access_ok')==='1')renderDashboard();else renderLogin();
+</script></body></html>
