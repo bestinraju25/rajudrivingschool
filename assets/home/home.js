@@ -96,12 +96,12 @@ function scene(g){
  const key=(p,...k)=>{let i=1;while(i<k.length-1&&p>k[i][0])i++;const[a,x]=k[i-1],[b,y]=k[i];return mix(x,y,ease(clamp((p-a)/(b-a))))};
  let idle=0;
  function draw(p){
-  const ph=W<900,inside=ease(clamp((p-.61)/.03)),fade=a=>ease(clamp((p-a)/.04)),s=[0,fade(.33),fade(.69),fade(.81)].map((v,k)=>v*(k?have[k]:0));
+  const ph=W<900,sh=ph&&H<760,inside=ease(clamp((p-.61)/.03)),fade=a=>ease(clamp((p-a)/.04)),s=[0,fade(.33),fade(.69),fade(.81)].map((v,k)=>v*(k?have[k]:0));
   const w=[1-s[1],s[1]-s[2],s[2]-s[3],s[3]];for(let k=1;k<3;k++)if(w[k]<0){w[k-1]+=w[k];w[k]=0}if(w[0]<0)w[0]=0;const sum=w[0]+w[1]+w[2]+w[3];
-  const S=Math.max(H,W*.675)*mix(1,.86,inside),z=key(p,[0,ph?2.7:1.9],[.16,ph?2.6:2.1],[.34,2.5],[.5,1.6],[.56,.95],[.618,.15]);
+  const S=Math.max(H,W*.675)*mix(1,.86,inside),z=key(p,[0,sh?3.5:ph?2.7:1.9],[.16,sh?3.2:ph?2.6:2.1],[.34,2.5],[.5,1.6],[.56,.95],[.618,.15]);
   /* car keeps to the left lane (India); it lines up with us just before the dive */
   const cx=W*(ph?.5:key(p,[0,.7],[.12,.7],[.2,.64],[.46,.64],[.55,.5],[1,.5])),lane=(1-ease(clamp((p-.44)/.09)))*.98*.52*S/z,vx=cx+lane;
-  const vy=H*key(p,[0,ph?.64:.46],[.5,ph?.58:.46],[.6,.42],[.64,.42])*(1-inside)+inside*(H/2-168*Math.max(W/1672,H/941));
+  const vy=H*key(p,[0,sh?.71:ph?.64:.46],[.5,ph?.58:.46],[.6,.42],[.64,.42])*(1-inside)+inside*(H/2-168*Math.max(W/1672,H/941));
   g.uniform2f(u.R,canvas.width,canvas.height);g.uniform2f(u.vp,vx*dpr,vy*dpr);g.uniform1f(u.S,S*dpr);g.uniform1f(u.t,p*11+idle);g.uniform4f(u.w,...w.map(v=>v/sum));g.uniform1f(u.far,1+1.6*inside);
   g.drawArrays(g.TRIANGLES,0,3);
   /* the car ahead: placed on the road at its true perspective size */
