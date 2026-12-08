@@ -64,7 +64,7 @@ function stage(p,sway){
  sides.forEach((s,i)=>{const o=1-st(p,.1,.26);s.style.opacity=o;s.style.visibility=o>0?'visible':'hidden';s.style.transform=`translate3d(${(i?1:-1)*z*z*140}%,0,0) scale(${1+z*2.2})`});
  floor.style.transform=`scale(${1+z*1.6})`;floor.style.transformOrigin='50% 62%';
  const ins=st(p,.4,.46),out=st(p,.95,1);
- canvas.style.opacity=st(p,.3,.37)*(1-out);cabin.style.opacity=ins*(1-out);cabin.style.visibility=ins>0&&out<1?'visible':'hidden';
+ canvas.style.opacity=st(p,.3,.37)*(1-out);cabin.style.opacity=ins*(1-out);cabin.style.visibility=out<1?'visible':'hidden';
  cabin.style.transform=`translate3d(${(Math.sin(p*46)*3).toFixed(1)}px,${sway.toFixed(1)}px,0) scale(${mix(1.5,1.03,ins).toFixed(4)})`;
  shade.style.opacity=ins;fadeWord(w1,p,.48,.7);fadeWord(w2,p,.77,.97);
  if(p>.45){floor.style.visibility='hidden'}else floor.style.visibility='visible';
