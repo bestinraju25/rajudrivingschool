@@ -56,7 +56,7 @@ const fadeWord=(el,p,a,b)=>{const o=Math.min(st(p,a,a+.05),1-st(p,b-.05,b));el.s
 function stage(p,sway){
  const t=1-st(p,.02,.11),z=st(p,.02,.28),co=1-st(p,.13,.25),ins=st(p,.27,.37),out=st(p,.95,1);
  ht.style.opacity=t;ht.style.transform=`translateY(${((t-1)*50).toFixed(1)}px)`;hero.style.visibility=co>.01?'visible':'hidden';ht.style.visibility=t>.01&&co>.01?'visible':'hidden';
- cars.style.opacity=co;cars.style.transform=`translateY(${(-z*26).toFixed(2)}vh) scale(${(1+z*2.1).toFixed(4)})`;pin.style.setProperty('--lit',(1-st(p,.12,.26)).toFixed(3));
+ cars.style.opacity=co;cars.style.transform=`translateY(${(-z*22).toFixed(2)}vh) scale(${(1+z*2.7).toFixed(4)})`;pin.style.setProperty('--lit',(1-st(p,.12,.26)).toFixed(3));
  canvas.style.opacity=st(p,.26,.36)*(1-out);cabin.style.opacity=ins*(1-out);
  cabin.style.transform=`translate3d(${(Math.sin(p*46)*3).toFixed(1)}px,${sway.toFixed(1)}px,0) scale(${mix(1.16,1.03,ins).toFixed(4)})`;
  shade.style.opacity=ins;fadeWord(w1,p,.4,.65);fadeWord(w2,p,.75,.97);
