@@ -28,6 +28,7 @@ const cover=()=>{
     d.style.transform=reduce?'':`perspective(1400px) translateX(${-p*12}%) translateZ(${-a*230}px) rotateY(${-p*32}deg)`;d.style.opacity=1-a*.5});
 };
 rail.addEventListener('scroll',()=>rq||(rq=requestAnimationFrame(cover)),{passive:true});addEventListener('resize',cover);cover();
+rail.scrollLeft=figs[1].offsetLeft-figs[0].offsetLeft;cover();
 $$('.arrows button').forEach(b=>b.onclick=()=>rail.scrollBy({left:b.dataset.dir*figs[0].offsetWidth,behavior:reduce?'auto':'smooth'}));
 
 /* headlines come into focus, word by word */
@@ -47,27 +48,18 @@ const drive=$('#drive'),canvas=$('#road');
 const gl=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})();
 if(reduce||!gl||navigator.connection?.saveData)return;
 drive.classList.add('live');
-const car=$('.chase'),cabin=$('.cabin'),sides=$$('.side'),floor=$('.floor'),shade=$('.shade'),w1=$('.w1'),w2=$('.w2'),sub=$('.sub'),words=split($('.hero h1'));
+const cabin=$('.cabin'),hero=$('.hero'),ht=$('.ht'),cars=$('.cars'),pin=$('.pin'),shade=$('.shade'),w1=$('.w1'),w2=$('.w2');
 const target=()=>clamp(-drive.getBoundingClientRect().top/Math.max(1,drive.offsetHeight-innerHeight));
 const st=(p,a,b)=>ease(clamp((p-a)/(b-a)));
 const fadeWord=(el,p,a,b)=>{const o=Math.min(st(p,a,a+.05),1-st(p,b-.05,b));el.style.opacity=o;el.style.visibility=o>.01?'visible':'hidden';el.style.transform=`translateY(${((1-st(p,a,a+.05))*30).toFixed(0)}px)`};
-/* everything except the road itself */
+/* the line-up: we move in on the Ignis, the lights go down, and we're behind the wheel */
 function stage(p,sway){
- const W=innerWidth,H=drive.firstElementChild.offsetHeight,ph=W<900;
- words.forEach((w,i)=>{const o=1-st(p,.03+i*.014,.1+i*.014);w.style.opacity=o;w.style.transform=`translateY(${((o-1)*40).toFixed(1)}px)`});
- const so=1-st(p,.02,.08);sub.style.opacity=so;sub.style.visibility=so>.01?'visible':'hidden';
- /* zoom so the rear window (49%,35% of the picture) ends up mid-screen */
- const z=st(p,.04,.42),w0=ph?Math.min(W*.72,H*.36):Math.min(W*.27,H*.405),wide=Math.max(W,H*1.2)*3.4,cw=w0*Math.pow(wide/w0,Math.pow(z,1.35));
- const base=H*(ph?.69:.765),fx=W/2-cw*.5,fy=base-cw*.962,k=clamp((cw/w0-1)/6),t=ease(k);
- const x=mix(fx,W/2-cw*.495,t),y=mix(fy,H*.44-cw*.35,t);
- const co=1-st(p,.39,.43);car.style.opacity=co;car.style.visibility=co>0?'visible':'hidden';car.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(cw/1000).toFixed(4)})`;
- sides.forEach((s,i)=>{const o=1-st(p,.1,.26);s.style.opacity=o;s.style.visibility=o>0?'visible':'hidden';s.style.transform=`translate3d(${(i?1:-1)*z*z*140}%,0,0) scale(${1+z*2.2})`});
- floor.style.transform=`scale(${1+z*1.6})`;floor.style.transformOrigin='50% 62%';
- const ins=st(p,.4,.46),out=st(p,.95,1);
- canvas.style.opacity=st(p,.3,.37)*(1-out);cabin.style.opacity=ins*(1-out);cabin.style.visibility=out<1?'visible':'hidden';
- cabin.style.transform=`translate3d(${(Math.sin(p*46)*3).toFixed(1)}px,${sway.toFixed(1)}px,0) scale(${mix(1.5,1.03,ins).toFixed(4)})`;
- shade.style.opacity=ins;fadeWord(w1,p,.48,.7);fadeWord(w2,p,.77,.97);
- if(p>.45){floor.style.visibility='hidden'}else floor.style.visibility='visible';
+ const t=1-st(p,.02,.11),z=st(p,.02,.28),co=1-st(p,.13,.25),ins=st(p,.27,.37),out=st(p,.95,1);
+ ht.style.opacity=t;ht.style.transform=`translateY(${((t-1)*50).toFixed(1)}px)`;hero.style.visibility=co>.01?'visible':'hidden';ht.style.visibility=t>.01&&co>.01?'visible':'hidden';
+ cars.style.opacity=co;cars.style.transform=`translateY(${(-z*26).toFixed(2)}vh) scale(${(1+z*2.1).toFixed(4)})`;pin.style.setProperty('--lit',(1-st(p,.12,.26)).toFixed(3));
+ canvas.style.opacity=st(p,.26,.36)*(1-out);cabin.style.opacity=ins*(1-out);
+ cabin.style.transform=`translate3d(${(Math.sin(p*46)*3).toFixed(1)}px,${sway.toFixed(1)}px,0) scale(${mix(1.16,1.03,ins).toFixed(4)})`;
+ shade.style.opacity=ins;fadeWord(w1,p,.4,.65);fadeWord(w2,p,.75,.97);
 }
 addEventListener('scroll',()=>raf||start?.(),{passive:true});
 let raf=0,start=null,cur=target();stage(cur,0);
@@ -109,9 +101,9 @@ function scene(g){
  let idle=0;
  function draw(p){
   stage(p,Math.sin(idle*9+p*60)*1.5);
-  if(p<.28)return;
-  const fade=a=>st(p,a,a+.04),s2=fade(.62)*have[2],s3=fade(.76)*have[3],w=[0,1-Math.max(s2,s3),Math.max(0,s2-s3),s3],sum=w[1]+w[2]+w[3];
-  const ins=st(p,.4,.46),S=Math.max(H,W*.675)*.86,vy=mix(H*.44,H/2-168*Math.max(W/1672,H/941),ins);
+  if(p<.24)return;
+  const fade=a=>st(p,a,a+.04),s2=fade(.57)*have[2],s3=fade(.73)*have[3],w=[0,1-Math.max(s2,s3),Math.max(0,s2-s3),s3],sum=w[1]+w[2]+w[3];
+  const ins=1,S=Math.max(H,W*.675)*.86,vy=mix(H*.44,H/2-168*Math.max(W/1672,H/941),ins);
   g.uniform2f(u.R,canvas.width,canvas.height);g.uniform2f(u.vp,W/2*dpr,vy*dpr);g.uniform1f(u.S,S*dpr);g.uniform1f(u.t,p*12+idle);g.uniform4f(u.w,...w.map(v=>v/sum));g.uniform1f(u.far,2.6);
   g.drawArrays(g.TRIANGLES,0,3);
  }
