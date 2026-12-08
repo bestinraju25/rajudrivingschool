@@ -37,14 +37,18 @@ const steps=$$('.stepx',form),dots=$$('.dots li',form),err=$('.err',form),nextB=
 const files={};
 const today=new Date().toISOString().slice(0,10);$$('[name=dob],[name=since]',form).forEach(i=>i.max=today);
 const value=f=>f.dataset.t==='radio'||f.dataset.t==='check'?$$('input:checked',f).map(i=>i.value).join(', '):($('input,select,textarea',f)?.value||'').trim();
-const good=f=>{const v=value(f);if(!v)return!('req'in f.dataset);if(f.dataset.k==='phone'){const d=digits(v);return d.length>=10&&d.length<=15}if(f.dataset.k==='name')return v.length>1;return true};
+const good=f=>{if(f.hidden)return true;const v=value(f);if(!v)return!('req'in f.dataset);if(f.dataset.k==='phone'){const d=digits(v);return d.length>=10&&d.length<=15}if(f.dataset.k==='name')return v.length>1;return true};
 function checkDetails(){let first=null;$$('.af',steps[0]).forEach(f=>{const ok=good(f);f.classList.toggle('bad',!ok);if(!ok&&!first)first=f});
  if(first){err.textContent=first.dataset.k==='phone'&&value(first)?'Enter a full mobile number. Outside India, include the country code.':`Please fill in: ${first.dataset.l}`;$('input,select,textarea',first).focus();return false}return true}
-function checkFiles(){const miss=$$('.up[data-req]',form).find(u=>!files[u.dataset.f]);if(miss){err.textContent=`Please add: ${miss.dataset.l}`;$('input',miss).focus();return false}return true}
+/* questions and documents that only some people need */
+const cond=()=>$$('[data-if]',form).forEach(e=>{const[k,v]=e.dataset.if.split('='),f=$(`.af[data-k="${k}"]`,form);e.hidden=!(f&&!f.hidden&&value(f).startsWith(v))});
+form.addEventListener('input',cond);form.addEventListener('change',cond);cond();
+const ups=()=>$$('.up',form).filter(u=>!u.hidden);
+function checkFiles(){const miss=ups().filter(u=>'req'in u.dataset).find(u=>!files[u.dataset.f]);if(miss){err.textContent=`Please add: ${miss.dataset.l}`;$('input',miss).focus();return false}return true}
 form.addEventListener('input',e=>{const f=e.target.closest('.af.bad');if(f&&good(f)){f.classList.remove('bad');err.textContent=''}});
 function show(n){at=n;steps.forEach((s,i)=>s.hidden=i!==n);dots.forEach((d,i)=>d.classList.toggle('on',i<=n));backB.hidden=n===0;err.textContent='';nextB.textContent=n===steps.length-1?'Send':'Continue';if(n===steps.length-1)summary();form.scrollIntoView({block:'start'});scrollBy(0,-90);const h=$('h2',steps[n]);h.tabIndex=-1;h.focus({preventScroll:true})}
-function rows(){return $$('.af',steps[0]).map(f=>({k:f.dataset.k,l:f.dataset.l,v:f.dataset.t==='date'&&value(f)?value(f).split('-').reverse().join('/'):value(f)})).filter(r=>r.v)}
-function summary(){const dl=$('.sum',form);dl.textContent='';const add=(a,b)=>{const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;d.append(t,v);dl.append(d)};rows().forEach(r=>add(r.l,r.v));$$('.up',form).forEach(u=>files[u.dataset.f]&&add(u.dataset.l,'Added'))}
+function rows(){return $$('.af',steps[0]).filter(f=>!f.hidden).map(f=>({k:f.dataset.k,l:f.dataset.l,v:f.dataset.t==='date'&&value(f)?value(f).split('-').reverse().join('/'):value(f)})).filter(r=>r.v)}
+function summary(){const dl=$('.sum',form);dl.textContent='';const add=(a,b)=>{const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;d.append(t,v);dl.append(d)};rows().forEach(r=>add(r.l,r.v));ups().forEach(u=>files[u.dataset.f]&&add(u.dataset.l,'Added'))}
 
 /* ---- documents: photos are shrunk to the size the office needs ---- */
 const load=f=>new Promise((y,n)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>y(i);i.onerror=()=>{URL.revokeObjectURL(u);n(new Error('This picture can’t be opened. Please try a JPG, PNG or PDF.'))};i.src=u});
@@ -73,7 +77,7 @@ async function send(){
  try{
   nextB.textContent='Sending…';
   if(!started)started={...await rpc('service_request_start',{p_service:form.dataset.service,p_name:get('name'),p_phone:digits(get('phone')),p_details:r.filter(x=>!['name','phone'].includes(x.k)).map(x=>({label:x.l,value:x.v})),p_consent:true}),sent:{}};
-  const all=$$('.up',form).filter(u=>files[u.dataset.f]);let n=0;
+  const all=ups().filter(u=>files[u.dataset.f]);let n=0;
   for(const u of all){n++;nextB.textContent=`Sending document ${n} of ${all.length}…`;const k=u.dataset.f,b=files[k];if(started.sent[k])continue;const path=`${started.id}/${k}.${b.type==='application/pdf'?'pdf':'jpg'}`;await put(path,b);started.sent[k]={label:u.dataset.l,path}}
   await rpc('service_request_finish',{p_id:started.id,p_files:Object.values(started.sent)});finished(started.ref,get('name'));
  }catch(x){err.textContent=x.message;nextB.textContent='Send'}
