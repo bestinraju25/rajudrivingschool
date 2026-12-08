@@ -14,8 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/app-icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Malayalam:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home/home.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&family=Instrument+Serif&family=Noto+Serif+Malayalam:wght@300&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/studio/ignis-rear.webp?v=2">
+<link rel="stylesheet" href="/assets/studio/studio.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://www.rajudrivingschool.com/#website","url":"https://www.rajudrivingschool.com/","name":"Raju Driving School","inLanguage":"en-IN"},
@@ -31,106 +32,51 @@
 </head>
 <body>
 <a class="skip" href="#courses">Skip to courses</a>
-<header class="top">
-  <a class="logo" href="/" aria-label="Raju Driving School home"><img src="/assets/home/logo.webp?v=5" width="240" height="185" alt="Raju Driving School, Chalakudy, since 1969"></a>
-  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav id="menu" aria-label="Main">
-    <a href="#courses">Courses</a><a href="#fleet">Vehicles</a><a href="/learn/">Learn</a><a href="/hazard-perception-test/">Hazard test</a><a href="/mock-test/">Mock test</a><a href="/customer-guide/">Documents</a><a href="#faq">FAQ</a>
-    <a class="pill" href="/students/">Book a class</a>
-  </nav>
-</header>
-
+<header class="top"><a class="cap" href="tel:+919207772801">Call<span> 92077 72801</span></a><a class="logo" href="/" aria-label="Raju Driving School home"><img src="/assets/home/logo.webp?v=5" width="240" height="184" alt="Raju Driving School, Chalakudy, since 1969"></a><button class="cap burger" aria-expanded="false" aria-controls="menu">Menu<i></i></button></header>
+<nav id="menu" class="menu" aria-label="Main"><div><a href="#courses">Courses</a><a href="#fleet">Vehicles</a><a href="/hazard-perception-test/">Hazard perception</a><a href="/mock-test/">Mock test</a><a href="/learn/">Learn online</a><a href="#contact">Contact</a></div><p><a class="cap" href="/students/">Book a class</a><a class="cap" href="/customer-guide/">Documents</a><a class="cap" href="https://wa.me/919207772801">WhatsApp</a></p></nav>
+<div class="line" aria-hidden="true"><i></i></div>
 <main>
-<section class="drive" id="drive" aria-label="The drive from first lesson to licence">
- <div class="pin">
+<section class="drive" id="drive"><div class="pin">
+  <div class="floor" aria-hidden="true"></div>
   <canvas id="road" aria-hidden="true"></canvas>
-  <img class="chase" src="/assets/home/ignis-rear.webp?v=1" width="1024" height="1024" alt="Raju Driving School's white Maruti Suzuki Ignis training car on a Kerala road">
-  <img class="cabin" src="/assets/home/cabin.webp?v=1" width="1672" height="941" alt="" aria-hidden="true">
-  <div class="stop hero">
-    <h1>Driving school in Chalakudy, Thrissur</h1>
-    <p>Teaching Kerala to drive since 1969. <a href="#hazard-perception"><b>India's first driving school with hazard perception training.</b></a></p>
-    <p class="ml" lang="ml">ചാലക്കുടിയിലെ ഡ്രൈവിംഗ് സ്കൂൾ, 1969 മുതൽ.</p>
-    <div class="acts"><a class="btn yellow" href="#contact">Start learning</a><a class="btn white" href="tel:+919207772801">Call 92077 72801</a></div>
-  </div>
-  <div class="stop board"><h2>Start in the classroom</h2><p>Learn road signs, rules and vehicle controls. Then try the simulator, where a stalled engine holds up nobody.</p><a href="/driving-theory-classes/">Theory classes</a></div>
-  <div class="stop board"><h2>Get your learner's licence</h2><p>We guide you through documents and RTO steps. Practise the test free, in English or Malayalam.</p><a href="/mock-test/">Take the free mock test</a></div>
-  <div class="stop board"><h2>Drive real roads</h2><p>Gears, junctions, parking, hill starts and traffic, with an instructor beside you.</p><a href="/car-driving-school/">Car driving lessons</a></div>
-  <div class="stop board"><h2>Be ready on test day</h2><p>Practise the manoeuvres and test procedure until they feel familiar.</p><a href="/driving-test-preparation/">Test preparation</a></div>
-  <p class="hint" aria-hidden="true">Scroll to drive</p>
- </div>
-</section>
-
-<section class="hpt" id="hazard-perception"><div class="wrap">
-  <div><h2>India's first driving school to teach hazard perception</h2>
-  <p class="big">We were the first in India to introduce hazard perception test practice for learners. Then we built the software, so every driving school can teach it too.</p>
-  <p>Fewer surprises on the road. Better drivers everywhere.</p>
-  <div class="acts"><a class="btn yellow" href="/hazard-perception-test/">See how we train</a><a class="btn line" href="https://www.hazardperceptiontest.co.in/hazard-perception-test-for-driving-schools">For driving schools</a></div></div>
-  <button class="clip" type="button" aria-label="Hazard practice: tap the car ahead when it brakes"><img class="bg" loading="lazy" src="/assets/home/road-paddy.webp?v=1" width="1792" height="1008" alt=""><img class="lead" loading="lazy" src="/assets/home/ignis-rear.webp?v=1" width="1024" height="1024" alt=""><i></i><b aria-live="polite">Tap when the car ahead becomes a danger</b></button>
+  <img class="side l" src="/assets/studio/dim-bus.webp?v=1" alt="" width="1400" height="760">
+  <img class="side r" src="/assets/studio/dim-car.webp?v=1" alt="" width="1400" height="890">
+  <img class="chase" src="/assets/studio/ignis-rear.webp?v=2" width="1024" height="1024" alt="Raju Driving School's white Maruti Suzuki Ignis training car">
+  <img class="cabin" src="/assets/studio/cabin-dark.webp?v=1" width="1672" height="941" alt="" aria-hidden="true">
+  <div class="shade" aria-hidden="true"></div>
+  <div class="hero"><h1>Driving School <br>in Chalakudy</h1><div class="sub"><p>Teaching Kerala to drive since 1969. India’s first driving school with hazard perception training.</p><a class="cta" href="#contact">Start learning</a></div></div>
+  <div class="word w1"><h2>Drive real roads</h2><p>Gears, junctions, hill starts and traffic, with an instructor beside you.</p></div>
+  <div class="word w2"><h2>Arrive ready</h2><p>By test day, you’ve been here before.</p></div>
 </div></section>
 
-<section class="courses wrap" id="courses">
-  <h2>Choose what you want to drive</h2>
-  <div class="bento">
-    <a class="course red" href="/car-driving-school/"><h3>Car driving lessons</h3><p>From your first gear change to confident driving in real traffic.</p><span>See car lessons</span><img loading="lazy" src="/assets/home/blue-alto.webp?v=5" width="820" height="547" alt="Raju Driving School blue Alto training car"></a>
-    <a class="course yel" href="/two-wheeler-driving-school/"><h3>Bike and scooter training</h3><p>Balance, braking and road sense.</p><span>See two-wheeler training</span><img class="mul" loading="lazy" src="/assets/home/black-blue-motorcycle.webp?v=5" width="820" height="807" alt="Raju Driving School training motorcycle"></a>
-    <a class="course blu" href="/heavy-vehicle-driving-school/"><h3>Heavy vehicle training</h3><p>Learn on our own training bus. Heavy driving tests are now held in Chalakudy.</p><span>See heavy vehicle training</span><img loading="lazy" src="/assets/home/training-bus.webp?v=5" width="820" height="547" alt="Raju Driving School training bus"></a>
-    <a class="course sky" href="/learner-licence-training/"><h3>Learner's licence help</h3><p>Documents, theory and test practice.</p><span>See licence training</span><b class="plate" aria-hidden="true">L</b></a>
-  </div>
-</section>
+<section class="say"><h2 class="reveal">Anyone can pass a test. <br>We teach you to drive.</h2><p lang="ml">1969 മുതൽ ചാലക്കുടിയിൽ</p></section>
 
-<section class="fleet" id="fleet">
-  <div class="wrap fh"><h2>The vehicles you'll learn in</h2><div class="arrows"><button data-dir="-1" aria-label="Previous vehicle">←</button><button data-dir="1" aria-label="Next vehicle">→</button></div></div>
-  <div class="rail" tabindex="0" aria-label="Training vehicles">
-    <figure><img loading="lazy" src="/assets/home/ignis.webp?v=5" alt="White Maruti Suzuki Ignis training car"><figcaption>Ignis</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/red-alto.webp?v=5" alt="Red Alto training car"><figcaption>Alto, red</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/red-hatchback.webp?v=5" alt="Red hatchback training car"><figcaption>Hatchback, red</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/training-bus.webp?v=5" alt="Heavy vehicle training bus"><figcaption>Training bus</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/blue-hatchback.webp?v=5" alt="Blue hatchback training car"><figcaption>Hatchback, blue</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/green-moped.webp?v=5" alt="Training moped"><figcaption>Moped</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/dark-gray-hatchback.webp?v=5" alt="Grey hatchback training car"><figcaption>Hatchback, grey</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/black-blue-motorcycle.webp?v=5" alt="Training motorcycle"><figcaption>Motorcycle</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/blue-alto.webp?v=5" alt="Blue Alto training car"><figcaption>Alto, blue</figcaption></figure>
-    <figure><img loading="lazy" src="/assets/home/red-sedan.webp?v=5" alt="Red training car"><figcaption>Compact, red</figcaption></figure>
-  </div>
-</section>
+<section class="hpt" id="hazard-perception"><div class="frame"><div class="t"><h2 class="reveal">India’s first driving school to teach hazard perception</h2><p>We introduced hazard perception test practice for learners. Then we built the software, so every driving school can teach it too.</p><p class="row"><a class="cta" href="/hazard-perception-test/">See how we train</a><a class="cta" href="https://www.hazardperceptiontest.co.in/hazard-perception-test-for-driving-schools">For driving schools</a></p></div><button class="clip" type="button" aria-label="Hazard practice: tap the car ahead when it brakes"><img class="bg" loading="lazy" src="/assets/home/road-paddy.webp?v=1" width="1792" height="1008" alt=""><img class="lead" loading="lazy" src="/assets/home/ignis-rear.webp?v=1" width="1024" height="1024" alt=""><i></i><b aria-live="polite">Tap when the car ahead becomes a danger</b></button></div></section>
 
-<section class="choose" id="choose"><span id="experience"></span><div class="wrap two">
-  <div><h2>Looking for the best driving school in Thrissur?</h2><p class="big">Ask every school the same five questions. Here are our answers.</p>
-  <blockquote>“One of the Best driving school in thrissur district, very professional, top level teaching skills…”<cite>Martin Joy, Google review</cite></blockquote></div>
-  <dl>
-    <div><dt>How long have you taught?</dt><dd>Since 1969. Parents who learned here have brought their children.</dd></div>
-    <div><dt>Will I learn before I hit traffic?</dt><dd>Yes. Classroom and simulator come first.</dd></div>
-    <div><dt>What will I drive?</dt><dd>Cars, bikes, a moped or a bus, all used for training.</dd></div>
-    <div><dt>Can I study at home?</dt><dd>Yes. The <a href="/learn/">25-lesson learning hub</a> and <a href="/mock-test/">mock test</a> are online.</dd></div>
-    <div><dt>Do you help with the licence?</dt><dd>Yes, from documents to test day. <a href="/customer-guide/">See what to bring</a>.</dd></div>
-  </dl>
-</div></section>
+<div class="steps"><section class="step" style="--img:url(/assets/studio/s-class.webp?v=1)"><div class="pic"><img loading="lazy" src="/assets/studio/s-class.webp?v=1" width="1200" height="900" alt=""></div><div><p class="num" aria-hidden="true"><b>01</b> / 03</p><h3 class="reveal">Learn the car</h3><p>Road signs, rules and controls in the classroom. Then the simulator, where a stalled engine holds up nobody.</p><a class="cta" href="/driving-theory-classes/">Theory classes</a></div></section><section class="step" style="--img:url(/assets/studio/s-learn.webp?v=1)"><div class="pic"><img loading="lazy" src="/assets/studio/s-learn.webp?v=1" width="1200" height="900" alt=""></div><div><p class="num" aria-hidden="true"><b>02</b> / 03</p><h3 class="reveal">Earn the L</h3><p>We guide you through the documents and RTO steps for your learner’s licence, with practice tests to prepare.</p><a class="cta" href="/mock-test/">Take the mock test</a></div></section><section class="step" style="--img:url(/assets/studio/s-test.webp?v=1)"><div class="pic"><img loading="lazy" src="/assets/studio/s-test.webp?v=1" width="1200" height="900" alt=""></div><div><p class="num" aria-hidden="true"><b>03</b> / 03</p><h3 class="reveal">Be test ready</h3><p>Practise every manoeuvre on the ground and on the road, until test day feels familiar.</p><a class="cta" href="/driving-test-preparation/">Test preparation</a></div></section></div>
 
-<section class="story wrap" id="about"><div class="year" aria-hidden="true">1969</div><div class="storytext"><h2>Parents learned here. Then their children did.</h2><p>Raju Driving School opened in Chalakudy in 1969. Roads, vehicles and licence rules have all changed since. The aim hasn't: teach people to drive safely, with confidence and care for others.</p><p>Today we teach from Anamala Junction, with training for cars, two-wheelers and heavy vehicles.</p></div></section>
+<section class="courses" id="courses"><div class="intro"><h2 class="reveal">Choose what you want to drive.</h2></div><div class="split"><div class="txt"><article><img class="inl" loading="lazy" src="/assets/studio/p-car.webp?v=1" width="1300" height="1400" alt="Red Raju Driving School training car"><h3 class="reveal">Car driving lessons</h3><p>From your first gear change to confident driving in real traffic, with an instructor beside you.</p><a class="cta" href="/car-driving-school/">See car lessons</a></article><article><img class="inl" loading="lazy" src="/assets/studio/p-bike.webp?v=1" width="1300" height="1400" alt="Raju Driving School training motorcycle"><h3 class="reveal">Bike and scooter training</h3><p>Balance, braking and road sense, taught step by step on our own bikes and moped.</p><a class="cta" href="/two-wheeler-driving-school/">See two-wheeler training</a></article><article><img class="inl" loading="lazy" src="/assets/studio/p-bus.webp?v=1" width="1300" height="1400" alt="Raju Driving School training bus"><h3 class="reveal">Bus and lorry training</h3><p>Learn on our own training bus. Heavy driving tests are now held in Chalakudy.</p><a class="cta" href="/heavy-vehicle-driving-school/">See heavy vehicle training</a></article><article><img class="inl" loading="lazy" src="/assets/studio/p-learn.webp?v=1" width="1300" height="1400" alt="Raju Driving School learner car with L board"><h3 class="reveal">Learner’s licence help</h3><p>Documents, theory and test practice. Take the mock test in English or Malayalam.</p><a class="cta" href="/learner-licence-training/">See licence training</a></article></div><div class="pics" aria-hidden="true"><div><img loading="lazy" src="/assets/studio/p-car.webp?v=1" width="1300" height="1400" alt=""></div><div><img loading="lazy" src="/assets/studio/p-bike.webp?v=1" width="1300" height="1400" alt=""></div><div><img loading="lazy" src="/assets/studio/p-bus.webp?v=1" width="1300" height="1400" alt=""></div><div><img loading="lazy" src="/assets/studio/p-learn.webp?v=1" width="1300" height="1400" alt=""></div></div></div></section>
 
-<section class="reviews wrap" id="reviews"><h2>What learners say</h2><div class="rv">
-  <article><p>“They teach in a simple and clear way, making it easy to understand even for beginners. Their guidance really helped build my confidence on the road.”</p><footer>Umesh P.V <a target="_blank" rel="noopener" href="https://share.google/fVOSmpD0In6g4xNvM">Read on Google</a></footer></article>
-  <article><p>“From the very first lesson, I felt comfortable and confident behind the wheel.”</p><footer>Jack John <a target="_blank" rel="noopener" href="https://share.google/P3NJumAVFQd0mOv9p">Read on Google</a></footer></article>
-  <article><p>“If we properly learn and follow the instructions given by this driving school, passing the driving test becomes easy.”</p><footer>Laly Lasar <a target="_blank" rel="noopener" href="https://share.google/Of7VKcOr7piBvX2QV">Read on Google</a></footer></article>
-</div></section>
+<section class="fleet" id="fleet"><div class="fh"><h2 class="reveal">The vehicles you’ll learn in</h2><div class="arrows"><button data-dir="-1" aria-label="Previous vehicle">←</button><button data-dir="1" aria-label="Next vehicle">→</button></div></div><div class="rail" tabindex="0" aria-label="Training vehicles"><figure><img loading="lazy" src="/assets/studio/ignis.webp?v=1" alt="Raju Driving School ignis for car training"><figcaption>Ignis<small>Car training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/red-alto.webp?v=1" alt="Raju Driving School alto for car training"><figcaption>Alto<small>Car training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/red-hatchback.webp?v=1" alt="Raju Driving School hatchback for car training"><figcaption>Hatchback<small>Car training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/training-bus.webp?v=1" alt="Raju Driving School training bus for heavy vehicle training"><figcaption>Training bus<small>Heavy vehicle training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/black-blue-motorcycle.webp?v=1" alt="Raju Driving School motorcycle for two-wheeler training"><figcaption>Motorcycle<small>Two-wheeler training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/blue-hatchback.webp?v=1" alt="Raju Driving School hatchback for car training"><figcaption>Hatchback<small>Car training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/green-moped.webp?v=1" alt="Raju Driving School moped for two-wheeler training"><figcaption>Moped<small>Two-wheeler training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/dark-gray-hatchback.webp?v=1" alt="Raju Driving School alto for car training"><figcaption>Alto<small>Car training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/blue-alto.webp?v=1" alt="Raju Driving School alto for car training"><figcaption>Alto<small>Car training</small></figcaption></figure><figure><img loading="lazy" src="/assets/studio/red-sedan.webp?v=1" alt="Raju Driving School compact for car training"><figcaption>Compact<small>Car training</small></figcaption></figure></div></section>
 
-<section class="faq" id="faq"><div class="wrap two"><div><h2>Questions about learning to drive in Kerala</h2><p>Licence applications are made on the government's own site. <a href="https://sarathi.parivahan.gov.in/" target="_blank" rel="noopener">Open Sarathi</a> or <a href="https://sarathi.parivahan.gov.in/sarathiservice/applViewStatus.do" target="_blank" rel="noopener">check your application</a>.</p></div><div>
-  <details open><summary>Where is Raju Driving School?</summary><p>At Anamala Junction, Chalakudy, Thrissur district, Kerala 680307. <a href="https://www.google.com/maps/place/?q=place_id:ChIJL-CORWwCCDsRHLXsI0kyqlM" target="_blank" rel="noopener">Get directions</a>.</p></details>
-  <details><summary>How old must I be to get a driving licence?</summary><p>18 for a car or geared motorcycle. At 16, with a parent's consent, you can apply for a gearless two-wheeler up to 50cc.</p></details>
-  <details><summary>How soon after the learner's licence can I take the driving test?</summary><p>You must wait at least 30 days. A learner's licence is valid for six months, so start practising early.</p></details>
-  <details><summary>How can I prepare for the learner's licence test?</summary><p>Take our <a href="/mock-test/">free mock test</a> in English or Malayalam: 30 questions, 20 seconds each, 18 to pass.</p></details>
-  <details><summary>Do you train learners for the hazard perception test?</summary><p>Yes. Students practise with road videos and get a score out of 100. <a href="/hazard-perception-test/">About hazard perception training</a>.</p></details>
-  <details><summary>Do you teach heavy vehicle driving?</summary><p>Yes, with our own training bus. <a href="/heavy-vehicle-driving-school/">About heavy vehicle training</a>.</p></details>
-  <details><summary>How do I join?</summary><p>Send the form below, or call <a href="tel:+919207772801">92077 72801</a>. Already a student? <a href="/students/">Book your class</a>.</p></details>
-</div></div></section>
+<section class="choose" id="choose"><span id="experience"></span><h2 class="reveal">Looking for the best driving school in Thrissur?</h2><dl>
+<div><dt>How long have you taught?</dt><dd>Since 1969. Parents who learned here have brought their children.</dd></div>
+<div><dt>Will I learn before I hit traffic?</dt><dd>Yes. Classroom and simulator come first.</dd></div>
+<div><dt>What will I drive?</dt><dd>Cars, bikes, a moped or a bus, all used for training.</dd></div>
+<div><dt>Can I study at home?</dt><dd>Yes. The <a href="/learn/">25-lesson learning hub</a> and <a href="/mock-test/">mock test</a> are online.</dd></div>
+<div><dt>Do you help with the licence?</dt><dd>Yes, from documents to test day. <a href="/customer-guide/">See what to bring</a>.</dd></div></dl></section>
 
-<section class="contact" id="contact"><div class="wrap two"><div><h2>Ready for your first lesson?</h2><p class="big">Tell us what you want to drive. Your message opens in WhatsApp, ready to send.</p><address>Anamala Junction, Chalakudy<br>Thrissur, Kerala 680307<br><a href="tel:+919207772801">+91 92077 72801</a></address><a class="btn white" target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJL-CORWwCCDsRHLXsI0kyqlM">Get directions</a></div>
-  <form data-form><label>Name<input name="name" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label><label>I want to learn<select name="course"><option>Car driving</option><option>Two-wheeler</option><option>Heavy vehicle</option><option>Test preparation</option><option>General enquiry</option></select></label><label>Message (optional)<textarea name="message" rows="3"></textarea></label><button class="btn yellow">Continue in WhatsApp</button></form>
-</div></section>
+<section class="story" id="about"><div class="year" aria-hidden="true">1969</div><div><h2 class="reveal">Parents learned here. Then their children did.</h2><p>Raju Driving School opened in Chalakudy in 1969. Roads, vehicles and licence rules have all changed since. The aim hasn’t: teach people to drive safely, with confidence and care for others.</p><p>Today we teach from Anamala Junction, with training for cars, two-wheelers and heavy vehicles.</p></div></section>
+
+<section class="reviews" id="reviews" aria-label="Google reviews"><figure class="reveal"><blockquote>“They teach in a simple and clear way, making it easy to understand even for beginners. Their guidance really helped build my confidence on the road.”</blockquote><figcaption>Umesh P.V <a target="_blank" rel="noopener" href="https://share.google/fVOSmpD0In6g4xNvM">Read on Google</a></figcaption></figure><figure class="reveal"><blockquote>“From the very first lesson, I felt comfortable and confident behind the wheel.”</blockquote><figcaption>Jack John <a target="_blank" rel="noopener" href="https://share.google/P3NJumAVFQd0mOv9p">Read on Google</a></figcaption></figure><figure class="reveal"><blockquote>“If we properly learn and follow the instructions given by this driving school, passing the driving test becomes easy.”</blockquote><figcaption>Laly Lasar <a target="_blank" rel="noopener" href="https://share.google/Of7VKcOr7piBvX2QV">Read on Google</a></figcaption></figure></section>
+
+<section class="faq" id="faq"><h2 class="reveal">Learning to drive in Kerala</h2><div><details><summary>Where is Raju Driving School?</summary><p>At Anamala Junction, Chalakudy, Thrissur district, Kerala 680307. <a href="https://www.google.com/maps/place/?q=place_id:ChIJL-CORWwCCDsRHLXsI0kyqlM" target="_blank" rel="noopener">Get directions</a>.</p></details><details><summary>How old must I be to get a driving licence?</summary><p>18 for a car or geared motorcycle. At 16, with a parent's consent, you can apply for a gearless two-wheeler up to 50cc.</p></details><details><summary>How soon after the learner's licence can I take the driving test?</summary><p>You must wait at least 30 days. A learner's licence is valid for six months, so start practising early.</p></details><details><summary>How can I prepare for the learner's licence test?</summary><p>Take our <a href="/mock-test/">free mock test</a> in English or Malayalam: 30 questions, 20 seconds each, 18 to pass.</p></details><details><summary>Do you train learners for the hazard perception test?</summary><p>Yes. Students practise with road videos and get a score out of 100. <a href="/hazard-perception-test/">About hazard perception training</a>.</p></details><details><summary>Do you teach heavy vehicle driving?</summary><p>Yes, with our own training bus. <a href="/heavy-vehicle-driving-school/">About heavy vehicle training</a>.</p></details><details><summary>How do I join?</summary><p>Send the form below, or call <a href="tel:+919207772801">92077 72801</a>. Already a student? <a href="/students/">Book your class</a>.</p></details><p class="gov">Licence applications are made on the government’s own site. <a href="https://sarathi.parivahan.gov.in/" target="_blank" rel="noopener">Open Sarathi</a> or <a href="https://sarathi.parivahan.gov.in/sarathiservice/applViewStatus.do" target="_blank" rel="noopener">check your application</a>.</p></div></section>
+
+<section class="contact" id="contact"><div><h2 class="reveal">Ready for your first lesson?</h2><p>Tell us what you want to drive. Your message opens in WhatsApp, ready to send.</p><address>Anamala Junction, Chalakudy<br>Thrissur, Kerala 680307<br><a href="tel:+919207772801">+91 92077 72801</a></address><a class="cta" target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJL-CORWwCCDsRHLXsI0kyqlM">Get directions</a></div><form data-form><label>Name<input name="name" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label><label>I want to learn<select name="course"><option>Car driving</option><option>Two-wheeler</option><option>Heavy vehicle</option><option>Test preparation</option><option>General enquiry</option></select></label><label>Message (optional)<textarea name="message" rows="3"></textarea></label><button class="cta">Continue in WhatsApp</button></form></section>
 </main>
-<footer class="foot"><div class="wrap"><nav aria-label="Courses"><b>Courses</b><a href="/services/">All services</a><a href="/car-driving-school/">Car</a><a href="/two-wheeler-driving-school/">Two-wheeler</a><a href="/heavy-vehicle-driving-school/">Heavy vehicle</a></nav><nav aria-label="Learn"><b>Learn</b><a href="/learn/">Learning hub</a><a href="/video-lessons/">Video classes</a><a href="/mock-test/">Mock test</a><a href="/driving-theory-classes/">Theory</a><a href="/hazard-perception-test/">Hazard perception</a></nav><nav aria-label="Licence"><b>Licence</b><a href="/learner-licence-training/">Learner's licence</a><a href="/driving-test-preparation/">Test preparation</a><a href="/customer-guide/">Documents</a><a href="https://parivahan.gov.in/" target="_blank" rel="noopener">Parivahan</a></nav><nav aria-label="School"><b>School</b><a href="/students/">Book a class</a><a href="#about">About</a><a href="#contact">Contact</a><a href="/privacy-policy/">Privacy</a></nav></div></footer>
-<div class="bar"><a href="tel:+919207772801">Call</a><a href="https://wa.me/919207772801">WhatsApp</a></div>
-<script src="/assets/home/home.js?v=16" defer></script>
+<footer><div class="end"><h2 class="reveal">Take the wheel</h2><a class="cta" href="tel:+919207772801">Call 92077 72801</a></div><div class="links"><nav aria-label="Courses"><a href="/services/">All services</a><a href="/car-driving-school/">Car</a><a href="/two-wheeler-driving-school/">Two-wheeler</a><a href="/heavy-vehicle-driving-school/">Heavy vehicle</a></nav><nav aria-label="Learn"><a href="/learn/">Learning hub</a><a href="/video-lessons/">Video classes</a><a href="/mock-test/">Mock test</a><a href="/driving-theory-classes/">Theory</a></nav><nav aria-label="Licence"><a href="/learner-licence-training/">Learner’s licence</a><a href="/driving-test-preparation/">Test preparation</a><a href="/customer-guide/">Documents</a><a href="https://parivahan.gov.in/" target="_blank" rel="noopener">Parivahan</a></nav><nav aria-label="School"><a href="/students/">Book a class</a><a href="/hazard-perception-test/">Hazard perception</a><a href="#about">About</a><a href="/privacy-policy/">Privacy</a></nav></div></footer>
+<div class="bar"><a class="cap" href="tel:+919207772801">Call</a><a class="cap" href="https://wa.me/919207772801">WhatsApp</a></div>
+<script src="/assets/studio/studio.js?v=3" defer></script>
 <script>
 (()=>{const c=document.querySelector('.clip');if(!c)return;const m=c.querySelector('b'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let t=0,on=0;
 const run=()=>{c.className='clip';void c.offsetWidth;if(still){c.classList.add('near');return}c.classList.add('run');t=performance.now();on=1;m.textContent='Tap when the car ahead becomes a danger'};
