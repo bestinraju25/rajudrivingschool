@@ -25,3 +25,37 @@
  .portal.testing{background:#fff}.pq .pacts{position:fixed;inset:auto 0 0;background:#fff;padding:10px 14px max(10px,env(safe-area-inset-bottom));z-index:3}.pq .pacts .pbtn{padding:15px 14px}.pq .pacts [data-next]{flex:1;font-size:19px}.pmore{display:block;position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 0;white-space:nowrap;font:600 16px/1 Geist,"Noto Sans Malayalam",sans-serif;background:#f0a800;color:#241a00;border:0;border-radius:30px;padding:12px 20px}
  .psheet{padding:22px}.psheet h1{font-size:29px}.pmark b{font-size:62px}.pmark span{font-size:22px}.pstat{grid-template-columns:1fr 1fr;gap:10px}.psheet .pacts .pbtn{flex:1;padding-inline:10px}.plog th,.plog td{padding:11px 12px}
 }
+
+/* practice session */
+.ptests .plearn{margin-top:10px;font-size:15px;padding:11px 14px;border-color:#9fb6db;color:#1257c9}
+.ptests .pnote{font-size:14px;margin-top:8px;text-align:center}
+.ptests .perr:empty{display:none}
+.pexam.prac{display:block;max-width:920px;margin-inline:auto}
+.prac .pqh{gap:12px}
+.prac .pqh .pkick{font-size:14px;margin:0 0 2px}
+.pjump{display:flex;gap:6px;align-items:center;flex:none}
+.pjump label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.pjump input{width:66px;font:500 16px/1 Geist,sans-serif;padding:9px 8px;border:1px solid #cfd8e6;border-radius:8px}
+.pjump .pbtn{flex:none;width:auto;padding:9px 12px;font-size:14px}
+.popts button.ok{border-color:#1a8f4c;background:#e7f6ed}
+.popts button.ok i{background:#1a8f4c;color:#fff}
+.popts button.no{border-color:#c8322b;background:#fdecea}
+.popts button.no i{background:#c8322b;color:#fff}
+.popts [aria-disabled=true]{cursor:default}
+.pfeed{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(10,20,40,.55);animation:pfin .18s ease-out}
+.pfeed>.pcard{width:min(460px,100%);max-height:calc(100svh - 32px);overflow:auto;text-align:center;border-top:6px solid #1a8f4c;animation:pfup .22s ease-out}
+.pfeed>.pcard.no{border-top-color:#c8322b}
+.pfi{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:700 30px/1 Geist,sans-serif;color:#fff;background:#1a8f4c}
+.no .pfi{background:#c8322b}
+.pfeed h2{font:600 26px/1.2 Geist,"Noto Sans Malayalam",sans-serif;margin:0 0 10px}
+.pfeed #pfd p{margin:4px 0;color:var(--mute)}
+.pfeed .pfa{font-size:19px;font-weight:600;color:var(--ink)!important;background:#f1f6fd;border-radius:10px;padding:10px 12px}
+.pfeed #pfd img{height:110px;width:auto;margin:6px auto 0;display:block}
+.pfeed .pfy{font-size:15px}
+.pfeed .pfs{font-size:14px;color:var(--mute);margin:12px 0 0}
+.pfeed .pacts{position:static!important;display:flex;gap:10px;margin-top:16px;padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+.pfeed .pbtn{flex:1;padding:13px 10px}
+@keyframes pfin{from{opacity:0}}
+@keyframes pfup{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.pfeed,.pfeed>.pcard{animation:none}}
+@media(max-width:900px){.pjump label span{display:none}.prac .pqh .pkick{font-size:12px}.pjump input{width:56px}}
