@@ -87,6 +87,7 @@
     $('toggleHistory').onclick = () => { const h = $('history'); h.hidden = !h.hidden; renderClasses(); };
     $('logoutBtn').onclick = async () => { if (!confirm('Log out?')) return; await S.c.auth.signOut(); location.hash = ''; location.reload(); };
     $('editBtn').onclick = openEdit;
+    $('codeBtn').onclick = openCode;
     $('mePhotoInput').onchange = changePhoto;
   }
 
@@ -102,12 +103,42 @@
   function showLogin() {
     view('loginView');
     const f = $('loginForm'), msg = msgIn('loginMsg');
+    let byEmail = store.get('rdsLoginMode') === 'email', chosen = null;
+    const setMode = () => {
+      $('mobileFields').hidden = byEmail; $('emailFields').hidden = !byEmail; $('forgotBtn').hidden = !byEmail;
+      $('loginModeBtn').textContent = byEmail ? 'Log in with mobile number instead' : 'Log in with email instead';
+      f.querySelector('.sub').textContent = byEmail ? 'Log in with your email' : 'Log in with your mobile number';
+      msg('');
+    };
+    $('loginModeBtn').onclick = () => { byEmail = !byEmail; store.set('rdsLoginMode', byEmail ? 'email' : null); setMode(); };
+    setMode();
+    f.phone.oninput = () => { chosen = null; $('chooseStudent').hidden = true; };
     f.onsubmit = async (e) => {
       e.preventDefault(); const btn = f.querySelector('button[type=submit]'); btn.disabled = true; msg('');
-      const { error } = await S.c.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
-      btn.disabled = false;
-      if (error) { msg(/invalid login/i.test(error.message) ? 'Wrong email or password.' : /confirm/i.test(error.message) ? 'Please confirm your email first — check your inbox.' : error.message, 'error'); return; }
-      init();
+      try {
+        if (byEmail) {
+          const { error } = await S.c.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
+          if (error) { msg(/invalid login/i.test(error.message) ? 'Wrong email or password.' : /confirm/i.test(error.message) ? 'Please confirm your email first — check your inbox.' : error.message, 'error'); return; }
+          init(); return;
+        }
+        const phone = f.phone.value.replace(/\D/g, '').slice(-10), code = f.code.value.trim();
+        if (phone.length !== 10) { msg('Enter your 10-digit mobile number.', 'error'); return; }
+        if (!code) { msg('Enter the access code.', 'error'); return; }
+        const { data, error } = await S.c.functions.invoke('student-access', { body: { action: 'login', phone, code, student_id: chosen } });
+        if (error || !data) { msg('Could not log in. Please check your internet and try again.', 'error'); return; }
+        if (data.error) { msg(data.error, 'error'); return; }
+        if (data.choose) {
+          const box = $('chooseStudent');
+          box.innerHTML = '<p class="sub" style="margin:4px 0 8px">This number is used by more than one student. Who are you?</p>' +
+            data.choose.map((s) => `<button type="button" class="btn ghost block" data-id="${esc(s.id)}" style="margin-bottom:8px">${esc(s.name)}</button>`).join('');
+          box.hidden = false;
+          box.querySelectorAll('[data-id]').forEach((b) => (b.onclick = () => { chosen = b.dataset.id; f.requestSubmit(); }));
+          return;
+        }
+        const v = await S.c.auth.verifyOtp({ type: 'magiclink', token_hash: data.token_hash });
+        if (v.error) { msg('Could not log in. Please try again.', 'error'); return; }
+        init();
+      } finally { btn.disabled = false; }
     };
     $('toRegister').onclick = () => { location.hash = 'register'; showRegister(); };
     $('forgotBtn').onclick = async () => {
@@ -447,7 +478,7 @@
     $('fees').innerHTML = `<div><small>COURSE FEE</small><strong>${money(feeTotal)}</strong></div><div><small>PAID</small><strong class="ok">${money(paid)}</strong></div><div><small>BALANCE</small><strong class="${bal ? 'bal' : 'ok'}">${money(bal)}</strong></div>`
       + (S.payments.length ? `<details><summary>Payments (${S.payments.length})</summary>${S.payments.map((x) => `<div class="pay"><span>${dlabel(String(x.paid_on).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' })} · ${esc(x.payment_method || '')}${x.receipt_number ? ' #' + esc(x.receipt_number) : ''}</span><b>${money(x.amount)}</b></div>`).join('')}</details>` : '');
     const row = (k, v) => `<div><span>${k}</span><b>${esc(v || '—')}</b></div>`;
-    $('meRows').innerHTML = row('Email', S.email) + row('Mobile', p.phone) + row('Date of birth', p.date_of_birth ? dlabel(p.date_of_birth, { day: 'numeric', month: 'short', year: 'numeric' }) : '') + row('Blood group', p.blood_group) + row('Applying for', APPLY[p.applying_for] || p.applying_for) + row('Address', [p.address, p.pincode].filter(Boolean).join(' – '));
+    $('meRows').innerHTML = (/@students\.rajudrivingschool\.com$/i.test(S.email) ? '' : row('Email', S.email)) + row('Mobile', p.phone) + row('Date of birth', p.date_of_birth ? dlabel(p.date_of_birth, { day: 'numeric', month: 'short', year: 'numeric' }) : '') + row('Blood group', p.blood_group) + row('Applying for', APPLY[p.applying_for] || p.applying_for) + row('Address', [p.address, p.pincode].filter(Boolean).join(' – '));
   }
   async function changePhoto(e) {
     const file = e.target.files[0]; e.target.value = ''; if (!file) return;
@@ -459,6 +490,33 @@
       S.profile.photo_data = out.dataUrl; renderHeader(); renderMe();
       toast(`✓ Photo updated (${Math.round(out.bytes / 102.4) / 10} KB)`, 'success');
     } catch (err) { toast(friendly(err), 'error'); }
+  }
+  async function openCode() {
+    const own = (await S.c.rpc('student_has_own_code')).data === true;
+    openSheet(`<div class="sheet-head"><div><h2>My login code</h2><p>${own ? 'You have your own code. Only your code works for your mobile number.' : 'You log in with the school\'s code. You can set your own code if you want — then only you can open your account.'}</p></div></div>
+      <form class="edit-form" id="codeForm">
+        <label class="field">New code (4 to 6 digits)<input name="code" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
+        <label class="field">Type it again<input name="again" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
+        <div id="codeMsg" class="msg" hidden></div>
+        <button class="btn block" type="submit">Save my code</button>
+        ${own ? '<button class="btn ghost block" type="button" id="codeReset" style="margin-top:10px">Go back to the school code</button>' : ''}
+      </form>`);
+    const f = $('codeForm'), msg = msgIn('codeMsg');
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const code = f.code.value.trim();
+      if (!/^\d{4,6}$/.test(code)) { msg('Use 4 to 6 digits.', 'error'); return; }
+      if (code !== f.again.value.trim()) { msg('The two codes are not the same.', 'error'); return; }
+      const { error } = await S.c.rpc('student_set_own_code', { p_code: code });
+      if (error) { msg(friendly(error), 'error'); return; }
+      closeSheet(); toast('✓ Your code is saved. Use it next time you log in.', 'success');
+    };
+    if (own) $('codeReset').onclick = async () => {
+      if (!confirm('Use the school code again instead of your own?')) return;
+      const { error } = await S.c.rpc('student_set_own_code', { p_code: '' });
+      if (error) { msg(friendly(error), 'error'); return; }
+      closeSheet(); toast('Done. Log in with the school code from now on.', 'success');
+    };
   }
   function openEdit() {
     const p = S.profile, opt = (v, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(APPLY[v] || v)}</option>`;

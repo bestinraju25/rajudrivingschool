@@ -27,11 +27,16 @@
   <form class="login-card" id="loginForm">
     <img src="../images/raju-logo.png" alt="Raju Driving School">
     <h1>Welcome back</h1>
-    <p class="sub">Log in to book classes and learn</p>
+    <p class="sub">Log in with your mobile number</p>
     <div id="loginMsg" class="msg" hidden></div>
-    <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
-    <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <div id="mobileFields"><label class="field">Mobile number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210"></label>
+    <label class="field">Access code<input name="code" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="Code from the school"></label>
+    <div id="chooseStudent" hidden></div></div>
+    <div id="emailFields" hidden><label class="field">Email<input name="email" type="email" autocomplete="email"></label>
+    <label class="field">Password<input name="password" type="password" autocomplete="current-password"></label>
+</div>
     <button class="btn block" type="submit">Log in</button>
+    <button class="link-btn" type="button" id="loginModeBtn">Log in with email instead</button>
     <button class="btn block ghost" type="button" id="toRegister" style="margin-top:10px">New student? Create account</button>
     <button class="link-btn" type="button" id="forgotBtn">Forgot password?</button>
   </form>
@@ -174,6 +179,7 @@
       <div class="card rows" id="meRows"></div>
       <div class="me-actions">
         <button type="button" class="btn ghost block" id="editBtn">Edit my details</button>
+        <button type="button" class="btn ghost block" id="codeBtn">My login code</button>
         <a class="btn ghost block" href="../digital-student-register.html">Digital register (Form 14/15)</a>
         <button type="button" class="btn danger block" id="logoutBtn">Log out</button>
       </div>
