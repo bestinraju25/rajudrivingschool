@@ -57,11 +57,12 @@ async function createStudent(req: Request, body: Record<string, unknown>) {
   if (phone.length !== 10) return reply({ error: "Enter a 10-digit mobile number." });
   // The office-added student gets a private placeholder email; they log in with mobile + code instead.
   const email = text(body.email, 200) || `${phone}.${crypto.randomUUID().slice(0, 8)}@students.rajudrivingschool.com`;
-  const meta = {
-    full_name, phone,
-    date_of_birth: text(body.date_of_birth, 10), blood_group: text(body.blood_group, 5), address: text(body.address, 500),
-    pincode: text(body.pincode, 6), applying_for: text(body.applying_for, 60), added_by_office: true,
-  };
+  const meta: Record<string, string | boolean> = { full_name, phone, added_by_office: true };
+  // Only filled-in details are sent: the database refuses empty values for some fields (for example "applying for").
+  for (const [key, max] of [["date_of_birth", 10], ["blood_group", 5], ["address", 500], ["pincode", 6], ["applying_for", 60]] as const) {
+    const v = text(body[key], max);
+    if (v) meta[key] = v;
+  }
   const { data, error } = await admin.auth.admin.createUser({ email, email_confirm: true, user_metadata: meta });
   if (error || !data?.user) return reply({ error: error?.message?.includes("already") ? "That email already has an account." : "Could not add the student." });
   // The sign-up trigger creates the profile from the details above; this makes sure it exists either way.
