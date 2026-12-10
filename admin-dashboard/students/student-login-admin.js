@@ -101,6 +101,7 @@
     ? `<div><b>Student app login</b><small>Mobile <b>${esc(phone)}</b> + code <b>${esc(code || '1969')}</b> (or their own code, if they set one)</small></div>
        <button class="admin-btn secondary" type="button" id="slReset">Reset login code</button>`
     : `<div><b>Student app login</b><small style="color:#b4232f">No valid 10-digit mobile number saved (${esc(st.phone || 'none')}). Correct it so the student can log in with mobile + code.</small></div>`;
+  card.insertAdjacentHTML('beforeend', `<a class="admin-btn" href="../booking-table/?student=${encodeURIComponent(studentId)}">▦ Book a class</a>`);
   $('profileRoot')?.before(card);
   if ($('slReset')) $('slReset').onclick = async () => {
     if (!confirm(`Reset ${st.full_name}'s login code? If they set their own code, it is removed and the school code (${code || '1969'}) works again.`)) return;
