@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<title>FORM DLC – Driving License Test Sheet</title>
+<style>
+:root {
+  --ink: #111;
+  --muted: #667085;
+  --border: #d0d5dd;
+  --blue: #175cd3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f2f4f7;
+  color: #172033;
+  font-family: Arial, 'Arimo', sans-serif;
+}
+.topbar {
+  background: #172033;
+  color: white;
+  padding: 16px 22px;
+}
+.topbar strong { font-size: 18px; }
+.topbar small { display: block; color: #d0d5dd; margin-top: 3px; }
+.workspace {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+  align-items: start;
+}
+.panel {
+  background: white;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 16px #1018280c;
+}
+.panel h2 { font-size: 17px; margin: 0 0 14px; }
+.group {
+  margin: 17px 0 9px;
+  color: #667085;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+label { display: block; margin: 0 0 5px; font-size: 12px; color: #475467; }
+input {
+  width: 100%;
+  padding: 9px 10px;
+  margin: 0 0 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #111;
+  font: 14px Arial, 'Arimo', sans-serif;
+  text-transform: uppercase;
+}
+input:focus { outline: 0; border-color: #84adff; box-shadow: 0 0 0 3px #d1e0ff; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+button {
+  border: 0; border-radius: 8px; padding: 10px 14px;
+  background: var(--blue); color: white; font-weight: 700; cursor: pointer;
+}
+button.secondary { background: #eaecf0; color: #344054; }
+.help { color: #667085; font-size: 11px; line-height: 1.5; margin: 12px 0 0; }
+.preview { overflow: auto; padding: 4px; }
+.paper {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 5px 24px #10182824;
+  color: var(--ink);
+  font-family: Arial, 'Arimo', sans-serif;
+  font-size: 11pt;
+  font-weight: 400;
+}
+.txt { position: absolute; line-height: 1.12; font-weight: 400; }
+.center { text-align: center; }
+.bold { font-family: Arial, 'Arimo', sans-serif; font-weight: 700; }
+.title-a { top: 27.4mm; left: 0; width: 100%; font-size: 11pt; font-weight: 700; }
+.title-b { top: 32.8mm; left: 0; width: 100%; font-size: 12pt; font-weight: 700; }
+.title-c { top: 38.8mm; left: 0; width: 100%; font-size: 10.5pt; font-weight: 700; }
+
+.details {
+  position: absolute;
+  left: 24.2mm;
+  top: 45.5mm;
+  width: 165mm;
+  font-size: 11pt;
+  font-weight: 400;
+}
+.detail-row {
+  height: 5.2mm;
+  display: grid;
+  grid-template-columns: 39.2mm 1fr;
+  align-items: start;
+  line-height: 1.12;
+}
+.detail-label { white-space: pre; font-weight: 700; }
+.detail-value { white-space: nowrap; font-weight: 400; text-transform: uppercase; }
+.out { text-transform: uppercase; }
+
+.inward-label { top: 85.2mm; left: 24.2mm; width: 40mm; font-weight: 700; }
+.ll-label { top: 87.2mm; left: 74.5mm; width: 54mm; text-align: center; font-weight: 700; }
+.dl-label { top: 87.2mm; left: 138.8mm; width: 47.5mm; text-align: center; font-weight: 700; }
+.license-box {
+  position: absolute;
+  border: .55mm solid #111;
+  border-radius: 3.2mm;
+  height: 12.5mm;
+  padding: 3.0mm 3.0mm;
+  font-size: 11pt;
+  line-height: 1.1;
+  font-weight: 400;
+  white-space: nowrap;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+.ll-box { left: 74.5mm; top: 92.6mm; width: 54.1mm; }
+.dl-box { left: 138.8mm; top: 91.6mm; width: 47.5mm; }
+
+.barcode { position: absolute; display: block; }
+.barcode svg { display: block; width: 100%; height: 100%; }
+.inward-bar { left: 24.2mm; top: 93.7mm; width: 36.5mm; height: 15.1mm; }
+.inward-number {
+  left: 22.5mm; top: 109.9mm; width: 40mm; text-align: center;
+  font-size: 10pt; line-height: 1; font-weight: 400;
+}
+.trans-label { top: 118.8mm; left: 23.6mm; font-weight: 700; }
+.trans-bar { left: 23.6mm; top: 127.1mm; width: 43.6mm; height: 13.5mm; }
+.trans-number {
+  left: 22.4mm; top: 140.8mm; width: 46mm; text-align: center;
+  font-size: 10pt; line-height: 1; font-weight: 400;
+}
+
+.part1-title { top: 149.9mm; left: 24.1mm; font-weight: 700; }
+.part1-rule { position: absolute; left: 87.8mm; top: 153.6mm; width: 43.2mm; border-top: .25mm solid #111; }
+.p1-copy {
+  position: absolute; left: 24.1mm; top: 159.5mm; width: 171mm;
+  font-size: 11pt; font-weight: 400; line-height: 5.3mm;
+}
+.slot {
+  display: inline-block;
+  min-width: 17mm;
+  text-align: center;
+  white-space: nowrap;
+  font-family: Arial, 'Arimo', sans-serif;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+.slot.wide { min-width: 24mm; font-weight: 400; }
+.slot.reason { min-width: 20mm; text-align: left; }
+.p1-signature { left: 24.5mm; top: 179.7mm; line-height: 6.6mm; }
+.p1-designation { right: 24.5mm; top: 180mm; width: 55mm; text-align: center; }
+.p1-officer-name { left: 24.5mm; top: 193mm; width: 80mm; }
+.p1-officer-designation { right: 24.5mm; top: 193mm; width: 55mm; text-align: center; }
+.dotted-divider {
+  position: absolute; left: 24.1mm; right: 24.1mm; top: 197.4mm;
+  border-top: .45mm dotted #111;
+}
+.part1b-title {
+  top: 203.1mm; left: 0; width: 100%; text-align: center;
+  font-weight: 700; text-decoration: underline;
+}
+.p2-copy {
+  position: absolute; left: 24.1mm; top: 214mm; width: 171mm;
+  font-size: 11pt; font-weight: 400; line-height: 5.6mm;
+}
+.p2-signature { top: 236.5mm; left: 0; width: 100%; text-align: center; }
+.p2-designation { top: 243.4mm; left: 0; width: 100%; text-align: center; }
+
+@page { size: A4 portrait; margin: 0; }
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: 1fr; padding: 10px; }
+  .preview { padding: 0; }
+}
+@media print {
+  body { background: white; }
+  .topbar, .panel { display: none !important; }
+  .workspace { display: block; max-width: none; padding: 0; margin: 0; }
+  .preview { overflow: visible; padding: 0; }
+  .paper { margin: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <strong>FORM DLC – Driving License Test Sheet</strong>
+  <small>Arial Regular body text · Arial Bold headings and labels · Web-font fallback for devices without Arial</small>
+</header>
+
+<main class="workspace">
+<section class="panel">
+  <h2>Candidate information</h2>
+  <div class="group">Candidate details</div>
+  <label for="name">Name of Candidate</label><input id="name" value="AMBADY CHANDRAN">
+  <div class="row">
+    <div><label for="enrol">Enrolment Number</label><input id="enrol" value="218/26"></div>
+    <div><label for="enrolDate">Enrolment Date</label><input id="enrolDate" value="24-10-2026"></div>
+  </div>
+  <label for="phone">Phone Number</label><input id="phone" value="8606647811">
+  <label for="candidateSign">Signature of Candidate (leave empty unless needed)</label><input id="candidateSign" value="">
+  <div class="row">
+    <div><label for="testDate">Date of Test</label><input id="testDate" value="19-12-2026"></div>
+    <div><label for="ground">Test Ground</label><input id="ground" value="CHALAKUDY"></div>
+  </div>
+
+  <div class="group">Numbers and barcodes</div>
+  <label for="inward">Inward Number</label><input id="inward" value="4912533326">
+  <div class="row">
+    <div><label for="ll">LL Number</label><input id="ll" value="KL64 /0010554/2026"></div>
+    <div><label for="dl">DL Number</label><input id="dl" value="KL66 20220001076"></div>
+  </div>
+  <label for="trans">TRANS</label><input id="trans" value="KL46L8600">
+
+  <div class="group">Part 1A – Pre Driving Test (blank by default)</div>
+  <label for="marks">Marks (%)</label><input id="marks" value="" placeholder="Enter marks">
+  <label for="fit">Candidate fitness</label><input id="fit" value="" placeholder="FIT / UNFIT">
+  <label for="reason1">If un-fit, specify reason</label><input id="reason1" value="">
+  <label for="officer1">Testing officer signature / name</label><input id="officer1" value="">
+  <label for="designation1">Name &amp; Designation</label><input id="designation1" value="">
+
+  <div class="group">Part 1B – Ground Test (blank by default)</div>
+  <label for="groundFit">Ground test result</label><input id="groundFit" value="" placeholder="FIT / UNFIT">
+  <label for="reason2">If un-fit, specify reason</label><input id="reason2" value="">
+  <label for="designation2">Name &amp; Designation of testing officer</label><input id="designation2" value="">
+
+  <div class="buttons">
+    <button type="button" onclick="window.print()">Print A4 Form</button>
+    <button class="secondary" type="button" onclick="restoreSample()">Restore sample</button>
+    <button class="secondary" type="button" onclick="clearAll()">Clear all</button>
+  </div>
+  <p class="help">The printed form uses real text, lines, boxes and generated barcodes — no photograph is used as the page background. Arial is preferred; Arimo is loaded as a metrically compatible web fallback on devices without Arial. Entered values are automatically converted to CAPITAL LETTERS. Keep print settings at A4, Portrait, 100% scale, no margins, with browser headers and footers disabled.</p>
+</section>
+
+<section class="preview">
+<div class="paper">
+  <div class="txt center bold title-a">FORM DLC</div>
+  <div class="txt center bold title-b">Driving License Test Sheet</div>
+  <div class="txt center bold title-c">Appendix C to Cir No-20/98 &amp; 02/13</div>
+
+  <div class="details">
+    <div class="detail-row"><span class="detail-label">Name of Candidate:</span><span class="detail-value out" id="out-name"></span></div>
+    <div class="detail-row"><span class="detail-label">Enrolment Number:</span><span class="detail-value out" id="out-enrol"></span></div>
+    <div class="detail-row"><span class="detail-label">Enrolment Date  :</span><span class="detail-value out" id="out-enrolDate"></span></div>
+    <div class="detail-row"><span class="detail-label">Phone Number :</span><span class="detail-value out" id="out-phone"></span></div>
+    <div class="detail-row"><span class="detail-label">Signature of Candidate:</span><span class="detail-value out" id="out-candidateSign"></span></div>
+    <div class="detail-row"><span class="detail-label">Date of Test :</span><span class="detail-value out" id="out-testDate"></span></div>
+    <div class="detail-row"><span class="detail-label">Test Ground :</span><span class="detail-value out" id="out-ground"></span></div>
+  </div>
+
+  <div class="txt inward-label bold">Inward Number</div>
+  <div class="txt ll-label bold">L L Number</div>
+  <div class="txt dl-label bold">D L Number</div>
+  <div class="license-box ll-box out" id="out-ll"></div>
+  <div class="license-box dl-box out" id="out-dl"></div>
+  <div class="barcode inward-bar" id="inwardBarcode"></div>
+  <div class="txt inward-number" id="out-inward"></div>
+
+  <div class="txt trans-label bold">TRANS</div>
+  <div class="barcode trans-bar" id="transBarcode"></div>
+  <div class="txt trans-number" id="out-trans"></div>
+
+  <div class="txt part1-title bold">Part 1A-Pre Driving Test</div>
+  <div class="part1-rule"></div>
+  <div class="p1-copy">
+    Conducted pre driving check tests as in Part 1A and the candidate have obtained
+    <span class="slot" id="out-marks">.........</span>%<br>
+    marks and the candidate is found <span class="slot wide" id="out-fit">.............</span>for test of competency<br>
+    If un-fit specify reason <span class="slot reason" id="out-reason1"></span>
+  </div>
+  <div class="txt p1-signature">Signature<br>of the testing officer<br><span id="out-officer1"></span></div>
+  <div class="txt p1-designation">Name &amp; Designation<br><span id="out-designation1"></span></div>
+
+  <div class="dotted-divider"></div>
+  <div class="txt part1b-title">Part 1B- Ground Test</div>
+  <div class="p2-copy">
+    Conducted ground test in a “T” track of dimensions as specified. Certified that the ground test<br>
+    was Conducted by me and the candidate found
+    <span class="slot wide" id="out-groundFit">.............</span>for road test. If un-fit specify reason<br>
+    <span id="out-reason2"></span>
+  </div>
+  <div class="txt p2-signature">Signature<br><span id="out-designation2"></span></div>
+  <div class="txt p2-designation">Name &amp; Designation of the testing officer</div>
+</div>
+</section>
+</main>
+
+<script>
+const fieldIds = [
+  'name','enrol','enrolDate','phone','candidateSign','testDate','ground',
+  'inward','ll','dl','trans','marks','fit','reason1','officer1','designation1',
+  'groundFit','reason2','designation2'
+];
+const defaults = {
+  name:'AMBADY CHANDRAN', enrol:'218/26', enrolDate:'24-10-2026',
+  phone:'8606647811', candidateSign:'', testDate:'19-12-2026', ground:'CHALAKUDY',
+  inward:'4912533326', ll:'KL64 /0010554/2026', dl:'KL66 20220001076',
+  trans:'KL46L8600', marks:'', fit:'', reason1:'', officer1:'',
+  designation1:'', groundFit:'', reason2:'', designation2:''
+};
+
+const CODE128 = ["BaBbBb", "BbBaBb", "BbBbBa", "AbAbBc", "AbAcBb", "AcAbBb", "AbBbAc", "AbBcAb", "AcBbAb", "BbAbAc", "BbAcAb", "BcAbAb", "AaBbCb", "AbBaCb", "AbBbCa", "AaCbBb", "AbCaBb", "AbCbBa", "BbCbAa", "BbAaCb", "BbAbCa", "BaCbAb", "BbCaAb", "CaBaCa", "CaAbBb", "CbAaBb", "CbAbBa", "CaBbAb", "CbBaAb", "CbBbAa", "BaBaBc", "BaBcBa", "BcBaBa", "AaAcBc", "AcAaBc", "AcAcBa", "AaBcAc", "AcBaAc", "AcBcAa", "BaAcAc", "BcAaAc", "BcAcAa", "AaBaCc", "AaBcCa", "AcBaCa", "AaCaBc", "AaCcBa", "AcCaBa", "CaCaBa", "BaAcCa", "BcAaCa", "BaCaAc", "BaCcAa", "BaCaCa", "CaAaBc", "CaAcBa", "CcAaBa", "CaBaAc", "CaBcAa", "CcBaAa", "CaDaAa", "BbAdAa", "DcAaAa", "AaAbBd", "AaAdBb", "AbAaBd", "AbAdBa", "AdAaBb", "AdAbBa", "AaBbAd", "AaBdAb", "AbBaAd", "AbBdAa", "AdBaAb", "AdBbAa", "BdAbAa", "BbAaAd", "DaCaAa", "BdAaAb", "AcDaAa", "AaAbDb", "AbAaDb", "AbAbDa", "AaDbAb", "AbDaAb", "AbDbAa", "DaAbAb", "DbAaAb", "DbAbAa", "BaBaDa", "BaDaBa", "DaBaBa", "AaAaDc", "AaAcDa", "AcAaDa", "AaDaAc", "AaDcAa", "DaAaAc", "DaAcAa", "AaCaDa", "AaDaCa", "CaAaDa", "DaAaCa", "BaAdAb", "BaAbAd", "BaAbCb", "BcCaAaB"];
+
+function encodeCode128(raw) {
+  const value = String(raw || '').toUpperCase().replace(/[^\x20-\x7E]/g, '');
+  if (!value) return '';
+  let start, data;
+  if (/^\d+$/.test(value) && value.length % 2 === 0) {
+    start = 105; // Code Set C: compact numeric pairs
+    data = [];
+    for (let i = 0; i < value.length; i += 2) data.push(Number(value.slice(i, i + 2)));
+  } else {
+    start = 104; // Code Set B: printable ASCII
+    data = Array.from(value, ch => ch.charCodeAt(0) - 32);
+  }
+  let checksum = start;
+  data.forEach((code, index) => checksum += code * (index + 1));
+  checksum %= 103;
+  const words = [start, ...data, checksum, 106];
+  let x = 10, rects = '';
+  for (const word of words) {
+    const pattern = CODE128[word];
+    for (let i = 0; i < pattern.length; i++) {
+      const ch = pattern[i];
+      const width = ch === ch.toUpperCase()
+        ? ch.charCodeAt(0) - 64
+        : ch.charCodeAt(0) - 96;
+      if (ch === ch.toUpperCase()) rects += `<rect x="${x}" y="0" width="${width}" height="50" fill="#111"/>`;
+      x += width;
+    }
+  }
+  x += 10;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x} 50" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="${x}" height="50" fill="white"/>${rects}</svg>`;
+}
+
+function update() {
+  fieldIds.forEach(id => {
+    const input = document.getElementById(id);
+    if (input.tagName === 'INPUT' && input.value !== input.value.toUpperCase()) {
+      const start = input.selectionStart, end = input.selectionEnd;
+      input.value = input.value.toUpperCase();
+      try { input.setSelectionRange(start, end); } catch (e) {}
+    }
+    const output = document.getElementById('out-' + id);
+    if (output) {
+      output.textContent = input.value;
+      if (output.classList.contains('slot')) {
+        if (!input.value && output.dataset.placeholder) output.textContent = output.dataset.placeholder;
+      }
+    }
+  });
+  document.getElementById('inwardBarcode').innerHTML = encodeCode128(document.getElementById('inward').value);
+  document.getElementById('transBarcode').innerHTML = encodeCode128(document.getElementById('trans').value);
+}
+document.querySelectorAll('.slot').forEach(el => el.dataset.placeholder = el.textContent);
+fieldIds.forEach(id => document.getElementById(id).addEventListener('input', update));
+
+function restoreSample() {
+  fieldIds.forEach(id => document.getElementById(id).value = defaults[id]);
+  update();
+}
+function clearAll() {
+  if (!confirm('Clear all candidate and test details?')) return;
+  fieldIds.forEach(id => document.getElementById(id).value = '');
+  update();
+}
+update();
+</script>
+</body>
+</html>
